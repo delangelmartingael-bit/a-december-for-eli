@@ -1,0 +1,3363 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>A December for Eli ♡</title>
+    <style>
+        :root {
+            --rose: #d98c9b;
+            --wine: #79384c;
+            --sage: #71836a;
+            --gold: #d7b77a;
+            --ink: #563c42
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            font-family: Georgia, serif;
+            background: radial-gradient(circle at 12% 8%, #f6dce2, transparent 28%), radial-gradient(circle at 90% 20%, #e7eadc, transparent 25%), linear-gradient(145deg, #fff8f0, #f8e9e7, #f4f0e4);
+            min-height: 100vh
+        }
+
+        .wrap {
+            width: min(1000px, 92%);
+            margin: auto;
+            padding: 35px 0
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 10px 30px
+        }
+
+        .eyebrow,
+        .hint,
+        .label,
+        .date {
+            font: 11px Arial, sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--sage)
+        }
+
+        h1 {
+            font-weight: normal;
+            font-size: clamp(42px, 8vw, 72px);
+            line-height: 1;
+            margin: 18px 0;
+            color: var(--wine)
+        }
+
+        h1 em {
+            color: var(--rose)
+        }
+
+        .intro {
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 520px;
+            margin: 0 auto
+        }
+
+        .hint {
+            margin-top: 20px;
+            color: #a47780
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px
+        }
+
+        .day {
+            min-height: 140px;
+            border: 1px solid #e7c9cb;
+            border-radius: 15px;
+            background: #fffdf9c9;
+            color: var(--wine);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: .2s;
+            padding: 12px;
+            box-shadow: 0 5px 16px #70404b0b
+        }
+
+        .day:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px #70404b20
+        }
+
+        .day:disabled {
+            cursor: default;
+            opacity: .62;
+            background: #f7eee9
+        }
+
+        .num {
+            font-size: 38px
+        }
+
+        .label {
+            margin-top: 10px;
+            color: #966b75;
+            letter-spacing: 1px
+        }
+
+        .ornament {
+            margin-top: 7px;
+            color: var(--rose)
+        }
+
+        .special {
+            background: #f2e9d7;
+            border-color: var(--gold)
+        }
+
+        footer {
+            text-align: center;
+            margin: 30px;
+            color: #9b727b
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: #39232cb5;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            z-index: 50
+        }
+
+        .overlay.show {
+            display: flex
+        }
+
+        .letter {
+            position: relative;
+            width: min(640px, 100%);
+            max-height: 94vh;
+            overflow: auto;
+            background: #fffdf9;
+            border-radius: 20px;
+            padding: 28px 20px;
+            box-shadow: 0 25px 70px #24151b55;
+            text-align: center
+        }
+
+        .close {
+            position: absolute;
+            right: 14px;
+            top: 10px;
+            border: 0;
+            background: none;
+            font-size: 28px;
+            color: #986b75;
+            cursor: pointer;
+            z-index: 15
+        }
+
+        .letter h2 {
+            font-weight: normal;
+            font-size: 28px;
+            color: var(--wine);
+            margin: 10px 0
+        }
+
+        .rule {
+            color: var(--gold);
+            letter-spacing: 8px
+        }
+
+        .message {
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: left;
+            white-space: pre-line
+        }
+
+        .signature {
+            font-style: italic;
+            color: var(--rose);
+            font-size: 21px;
+            margin-top: 22px
+        }
+
+        .gift-stage {
+            padding: 10px 0 18px;
+            animation: softAppear .45s ease both
+        }
+
+        .gift-stage p {
+            color: #9b727b;
+            font-style: italic;
+            margin: 18px 0 0
+        }
+
+        .gift-wrap {
+            width: 150px;
+            height: 130px;
+            position: relative;
+            margin: 28px auto 12px;
+            cursor: pointer;
+            outline: none
+        }
+
+        .gift-base {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 130px;
+            height: 88px;
+            border-radius: 8px 8px 12px 12px;
+            background: linear-gradient(135deg, #e9a9b5, #ce7e91);
+            box-shadow: 0 12px 22px #a55a6b25
+        }
+
+        .gift-base:before {
+            content: "";
+            position: absolute;
+            left: 52px;
+            top: 0;
+            width: 25px;
+            height: 100%;
+            background: #f7e5bb
+        }
+
+        .gift-lid {
+            position: absolute;
+            z-index: 2;
+            left: 0;
+            top: 26px;
+            width: 150px;
+            height: 28px;
+            border-radius: 7px;
+            background: linear-gradient(135deg, #f0bdc7, #d88c9c);
+            box-shadow: 0 4px 7px #8f526020;
+            transform-origin: 18px 24px;
+            transition: transform .75s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .gift-lid:before {
+            content: "";
+            position: absolute;
+            left: 62px;
+            top: 0;
+            width: 25px;
+            height: 28px;
+            background: #f7e5bb
+        }
+
+        .gift-bow {
+            position: absolute;
+            z-index: 3;
+            left: 55px;
+            top: 0;
+            width: 42px;
+            height: 32px
+        }
+
+        .gift-bow:before,
+        .gift-bow:after {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 18px;
+            border: 6px solid #f7e5bb;
+            border-radius: 50% 50% 4px 50%;
+            top: 0
+        }
+
+        .gift-bow:before {
+            left: 0;
+            transform: rotate(25deg)
+        }
+
+        .gift-bow:after {
+            right: 0;
+            transform: rotate(65deg) scaleX(-1)
+        }
+
+        .gift-wrap.opened .gift-lid {
+            transform: translate(-24px, -58px) rotate(-28deg)
+        }
+
+        .gift-wrap.opened {
+            animation: giftPop .45s ease
+        }
+
+        .open-gift {
+            border: 1px solid #e1b9bd;
+            border-radius: 30px;
+            background: #fff6f3;
+            color: #85465a;
+            padding: 11px 24px;
+            font: 13px Arial, sans-serif;
+            letter-spacing: .6px;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .open-gift:hover {
+            background: #f6e2e4;
+            transform: translateY(-2px)
+        }
+
+        .letter-content {
+            animation: letterReveal .65s ease both
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        /* Botones compartidos */
+        .cute-btn {
+            border: 1px solid #e1b9bd;
+            border-radius: 25px;
+            background: #fff6f3;
+            color: var(--wine);
+            padding: 8px 16px;
+            font: 12px Arial, sans-serif;
+            letter-spacing: .4px;
+            cursor: pointer;
+            transition: .2s;
+            user-select: none;
+        }
+
+        .cute-btn:hover:not(:disabled) {
+            background: #f6e2e4;
+            transform: translateY(-1px);
+        }
+
+        .cute-btn:disabled {
+            opacity: .55;
+            cursor: default;
+        }
+
+        .cute-btn.primary {
+            background: linear-gradient(135deg, #e59aa8, #c87488);
+            color: #fffdf9;
+            border-color: #c87488;
+        }
+
+        .cute-btn.primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, #dc8b9b, #bc657a);
+        }
+
+        .cute-btn.soft {
+            background: transparent;
+            color: #966b75;
+        }
+
+        .game-box {
+            margin: 12px auto 8px;
+            width: 100%;
+        }
+
+        .game-sub {
+            font-size: 13.5px;
+            font-style: italic;
+            color: #8f636e;
+            margin: 0 0 12px;
+            line-height: 1.5;
+        }
+
+        .game-feedback {
+            min-height: 20px;
+            margin: 10px 0 0;
+            font-size: 13.5px;
+            font-style: italic;
+            color: var(--rose);
+        }
+
+        @keyframes softAppear {
+            from { opacity: 0; transform: translateY(10px) }
+            to { opacity: 1; transform: translateY(0) }
+        }
+
+        @keyframes giftPop {
+            0% { transform: scale(.92) }
+            60% { transform: scale(1.05) }
+            100% { transform: scale(1) }
+        }
+
+        @keyframes letterReveal {
+            from { opacity: 0; transform: translateY(15px) scale(.98) }
+            to { opacity: 1; transform: translateY(0) scale(1) }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(8px) scale(.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *, *:before, *:after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important
+            }
+        }
+
+        @media(max-width:620px) {
+            .calendar { grid-template-columns: repeat(3, 1fr); gap: 9px }
+            .day { min-height: 120px }
+            .num { font-size: 31px }
+        }
+
+        @media(max-width:390px) {
+            .calendar { grid-template-columns: repeat(2, 1fr) }
+        }
+
+        /* ================= DÍA 2: Ramo de peonías ================= */
+        .peony-scene {
+            display: none;
+            position: relative;
+            width: 280px;
+            height: 270px;
+            max-width: 100%;
+            margin: 15px auto;
+            overflow: hidden;
+        }
+        .peony-scene.show { display: block; animation: sceneAppear 1s ease both; }
+        .peony-bouquet { position: absolute; inset: 0; animation: bouquetSway 4s ease-in-out infinite; }
+        .peony-stems {
+            position: absolute; width: 5px; height: 115px; background: #718b60;
+            left: 50%; top: 115px; border-radius: 8px; transform: rotate(-5deg);
+            box-shadow: 12px 8px #82996b, -13px 5px #657f58;
+        }
+        .peony-flower { position: absolute; width: 95px; height: 95px; animation: flowerBloom 1.5s ease both; }
+        .flower-one { left: 92px; top: 38px; }
+        .flower-two { left: 35px; top: 85px; transform: scale(.78); }
+        .flower-three { right: 30px; top: 82px; transform: scale(.82); }
+        .petal {
+            position: absolute; width: 38px; height: 48px; left: 29px; top: 20px;
+            border-radius: 55% 55% 45% 45%;
+            background: linear-gradient(145deg, #ffd5e2, #e982a5);
+            transform-origin: 50% 75%;
+            box-shadow: inset -3px -4px 5px #c95c82;
+        }
+        .p1 { transform: rotate(0deg) translateY(-15px); }
+        .p2 { transform: rotate(45deg) translateY(-15px); }
+        .p3 { transform: rotate(90deg) translateY(-15px); }
+        .p4 { transform: rotate(135deg) translateY(-15px); }
+        .p5 { transform: rotate(180deg) translateY(-15px); }
+        .p6 { transform: rotate(225deg) translateY(-15px); }
+        .p7 { transform: rotate(270deg) translateY(-15px); }
+        .p8 { transform: rotate(315deg) translateY(-15px); }
+        .peony-center {
+            position: absolute; width: 24px; height: 24px; left: 35px; top: 35px; border-radius: 50%;
+            background: radial-gradient(circle, #ffe9a9 15%, #f5b85f 45%, #d77b91 75%);
+            box-shadow: 0 0 12px #ffd5a5;
+        }
+        .bouquet-ribbon {
+            position: absolute; top: 195px; left: 116px; width: 48px; height: 32px; border-radius: 50%;
+            background: #b95d7b; color: #fff2f5; text-align: center; line-height: 32px;
+            box-shadow: -18px 8px 0 -5px #d786a0, 18px 8px 0 -5px #d786a0;
+        }
+        .floating-petals i { position: absolute; color: #f4a6bf; font-style: normal; animation: floatPetal 4s ease-in-out infinite; }
+        .floating-petals i:nth-child(1) { left: 15%; top: 30%; }
+        .floating-petals i:nth-child(2) { right: 12%; top: 45%; animation-delay: .8s; }
+        .floating-petals i:nth-child(3) { left: 22%; top: 70%; animation-delay: 1.4s; }
+        .floating-petals i:nth-child(4) { right: 20%; top: 20%; animation-delay: 2s; }
+        .floating-petals i:nth-child(5) { left: 50%; top: 12%; animation-delay: 2.5s; }
+        @keyframes sceneAppear { from { opacity: 0; transform: translateY(25px) scale(.8); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes flowerBloom { from { opacity: 0; scale: .2; } to { opacity: 1; scale: 1; } }
+        @keyframes bouquetSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+        @keyframes floatPetal { 0%, 100% { transform: translateY(0) rotate(0); opacity: .5; } 50% { transform: translateY(-18px) rotate(25deg); opacity: 1; } }
+        .peony-poem { display: none; text-align: center; white-space: pre-line; line-height: 1.8; font-size: 18px; max-width: 600px; margin: 30px auto; padding: 0 20px; }
+
+        /* ================= DÍA 3: Atrapa corazones ================= */
+        .heart-game { margin: 18px auto 8px; max-width: 420px; }
+        .heart-hud { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: 13.5px; color: var(--wine); }
+        .heart-hud strong.urgent { color: #b83b65; }
+        .heart-arena {
+            position: relative; width: 100%; height: 250px; border-radius: 16px; border: 1px solid #e7c9cb;
+            background: radial-gradient(circle at 20% 20%, #fff6f8, #f9e7ea 65%, #f4ead8);
+            overflow: hidden; box-shadow: inset 0 4px 14px #70404b12;
+        }
+        .floating-heart {
+            position: absolute; border: 0; background: transparent; font-size: 28px; line-height: 1; color: #d46a87;
+            cursor: pointer; padding: 4px; transform: translate(-50%, -50%) scale(0.85);
+            transition: transform 0.14s ease, opacity 0.2s ease; text-shadow: 0 4px 10px #c95c8233;
+            user-select: none; touch-action: manipulation;
+        }
+        .floating-heart:hover { transform: translate(-50%, -50%) scale(1.12); }
+        .floating-heart.popped { transform: translate(-50%, -50%) scale(1.55); opacity: 0; pointer-events: none; }
+        .heart-tip { margin: 12px 0 0; font-size: 14px; font-style: italic; color: #966b75; }
+
+        /* ================= DÍA 4: Crucigrama ================= */
+        .crossword-box { margin: 14px auto 8px; width: 100%; }
+        .cw-scroll { width: 100%; overflow-x: auto; padding-bottom: 6px; }
+        .cw-grid { display: grid; grid-template-columns: repeat(17, 25px); gap: 2px; justify-content: center; margin: 0 auto 10px; min-width: max-content; }
+        .cw-cell { position: relative; width: 25px; height: 25px; border-radius: 5px; border: 1px solid #e1b9bd; background: #fffdf9; display: flex; align-items: center; justify-content: center; }
+        .cw-cell.empty { border: 0; background: transparent; pointer-events: none; }
+        .cw-cell .cw-num { position: absolute; top: 1px; left: 2px; font: bold 7px Arial, sans-serif; color: var(--wine); pointer-events: none; line-height: 1; }
+        .cw-cell input { width: 100%; height: 100%; border: 0; background: transparent; text-align: center; font: bold 12px Georgia, serif; text-transform: uppercase; color: var(--ink); outline: none; padding: 6px 0 0; }
+        .cw-cell input:focus { background: #ffe9ee; border-radius: 5px; }
+        .cw-cell.correct { border-color: var(--sage); background: #eef4ec; }
+        .cw-cell.wrong { border-color: #c95c82; background: #fdecef; }
+        .cw-clues { list-style: none; padding: 12px 14px; margin: 0 0 12px; text-align: left; border-radius: 14px; border: 1px solid #e7c9cb; background: #fff8f9; font-size: 12.5px; line-height: 1.55; color: var(--ink); }
+        .cw-clues li { margin-bottom: 6px; }
+        .cw-clues li:last-child { margin-bottom: 0; }
+        .cw-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .cw-btn { border: 1px solid #e1b9bd; border-radius: 25px; background: #fff6f3; color: var(--wine); padding: 9px 18px; font: 12px Arial, sans-serif; letter-spacing: .5px; cursor: pointer; transition: .2s; }
+        .cw-btn:hover { background: #f6e2e4; transform: translateY(-1px); }
+        .cw-btn-soft { background: transparent; color: #966b75; }
+        .cw-feedback { min-height: 20px; margin: 10px 0 0; font-size: 14px; font-style: italic; color: var(--rose); }
+
+        /* ================= DÍA 5: Dibujo ================= */
+        .draw-box { margin: 14px auto 8px; max-width: 420px; }
+        .draw-prompt-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 14px; border: 1px solid #e7c9cb; background: #fff8f9; margin-bottom: 10px; text-align: left; }
+        .draw-prompt { margin: 0; font-size: 14px; line-height: 1.45; color: var(--wine); }
+        .draw-toolbar { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+        .draw-color { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fffdf9; box-shadow: 0 0 0 1px #d5b2b8; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; padding: 0; }
+        .draw-color.active { transform: scale(1.18); box-shadow: 0 0 0 2px var(--wine); }
+        .draw-mini-btn, .draw-btn { border: 1px solid #e1b9bd; border-radius: 25px; background: #fff6f3; color: var(--wine); cursor: pointer; transition: .2s; }
+        .draw-mini-btn { padding: 6px 12px; font: 11px Arial, sans-serif; letter-spacing: .4px; }
+        .draw-mini-btn.active { background: var(--wine); color: #fffdf9; border-color: var(--wine); }
+        .draw-btn { padding: 9px 18px; font: 12px Arial, sans-serif; letter-spacing: .5px; }
+        .draw-mini-btn:hover, .draw-btn:hover { background: #f6e2e4; transform: translateY(-1px); }
+        .draw-mini-btn.active:hover { background: var(--wine); }
+        .draw-btn-soft { background: transparent; color: #966b75; }
+        .draw-canvas { display: block; width: 100%; max-width: 380px; height: 240px; margin: 0 auto; border-radius: 16px; border: 1px solid #e1b9bd; background: #fffdf9; box-shadow: inset 0 3px 12px #70404b10; touch-action: none; cursor: crosshair; }
+        .draw-footer { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+        .draw-feedback { min-height: 20px; margin: 8px 0 0; font-size: 13.5px; font-style: italic; color: var(--rose); }
+        .my-funny-drawing { margin-top: 16px; padding: 12px; border-radius: 16px; border: 1px dashed #d98c9b; background: #fff8f9; animation: popIn .35s ease; }
+        .my-drawing-caption { margin: 0 0 10px; font-size: 13.5px; font-style: italic; color: var(--wine); }
+        .my-drawing-img { display: block; width: 100%; max-width: 320px; max-height: 220px; object-fit: contain; margin: 0 auto; border-radius: 12px; border: 1px solid #e7c9cb; background: #fffdf9; }
+
+        /* ================= DÍA 6: Noche estrellada ================= */
+        body.day6-night { background: #04060d !important; }
+        .overlay.day6-night-overlay { background: #04060d !important; padding: 0; }
+        .letter.day6-letter {
+            width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0;
+            background: radial-gradient(circle at 50% 35%, #0e152b 0%, #060913 65%, #030409 100%);
+            box-shadow: none; padding: 18px; display: block; overflow: hidden; color: #eef3ff;
+        }
+        .day6-letter .close { color: #c8d4f0; z-index: 20; }
+        .day6-letter #letter-date, .day6-letter #letter-title, .day6-letter .rule, .day6-letter .signature { display: none !important; }
+        .space-scene {
+            position: relative; width: 100%; max-width: 680px; height: min(76vh, 520px); margin: 0 auto;
+            border-radius: 20px; background: radial-gradient(circle at 70% 20%, rgba(76, 106, 185, 0.14), transparent 45%), radial-gradient(circle at 25% 80%, rgba(168, 118, 196, 0.1), transparent 50%), #060913;
+            overflow: hidden; cursor: pointer; user-select: none; touch-action: manipulation;
+        }
+        .bg-twinkle { position: absolute; border-radius: 50%; background: #ffffff; pointer-events: none; animation: bgStarPulse var(--dur, 3s) ease-in-out var(--delay, 0s) infinite; }
+        @keyframes bgStarPulse { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 0.9; transform: scale(1.25); } }
+        .route-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .route-line path { fill: none; stroke: rgba(196, 214, 255, 0.16); stroke-width: 1.5; stroke-dasharray: 4 6; }
+        .star-node { position: absolute; transform: translate(-50%, -50%); font-size: 16px; line-height: 1; color: rgba(255, 244, 204, 0.45); text-shadow: 0 0 6px rgba(255, 232, 163, 0.25); transition: transform 0.35s ease, color 0.35s ease, text-shadow 0.35s ease; pointer-events: none; }
+        .star-node.visited { color: #ffe89e; text-shadow: 0 0 12px rgba(255, 226, 138, 0.75); }
+        .star-node.active { transform: translate(-50%, -50%) scale(1.45); color: #fff6cf; text-shadow: 0 0 18px #ffe28a, 0 0 32px rgba(255, 214, 115, 0.85); }
+        .spaceship { position: absolute; width: 34px; height: 34px; transform: translate(-50%, -50%) rotate(var(--ship-angle, 0deg)); transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1), top 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s ease; z-index: 6; pointer-events: none; filter: drop-shadow(0 0 10px rgba(155, 205, 255, 0.75)); }
+        .spaceship svg { width: 100%; height: 100%; display: block; }
+        .verse-caption { position: absolute; left: 50%; bottom: 54px; transform: translateX(-50%); width: min(90%, 500px); text-align: center; font-family: Georgia, serif; font-style: italic; font-size: clamp(13.5px, 2.3vw, 16px); line-height: 1.5; color: #f4f7ff; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85); opacity: 0; transition: opacity 0.45s ease; pointer-events: none; z-index: 7; }
+        .verse-caption.show { opacity: 1; }
+        .tap-hint { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font: 10px Arial, sans-serif; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(214, 226, 255, 0.58); pointer-events: none; white-space: nowrap; z-index: 7; }
+        .spotify-btn { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(130, 232, 165, 0.55); background: rgba(29, 185, 84, 0.22); color: #d7ffe4; font: bold 12.5px Arial, sans-serif; letter-spacing: 0.6px; text-decoration: none; backdrop-filter: blur(6px); transition: transform 0.2s ease, background 0.2s ease; z-index: 10; cursor: pointer; }
+        .spotify-btn:hover { transform: translateX(-50%) translateY(-2px); background: rgba(29, 185, 84, 0.36); }
+
+        /* ================= DÍA 7: Ordena el verso ================= */
+        .verse-order-pool, .verse-order-target {
+            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+            padding: 12px; border-radius: 14px; min-height: 58px; margin-bottom: 10px;
+        }
+        .verse-order-target { border: 1.5px dashed #d98c9b; background: #fff8f9; }
+        .verse-order-pool { border: 1px solid #e7c9cb; background: #f8f0ec; }
+        .word-chip {
+            border: 1px solid #e1b9bd; border-radius: 18px; background: #fffdf9;
+            color: var(--wine); padding: 7px 14px; font: 14px Georgia, serif;
+            cursor: pointer; transition: .18s; box-shadow: 0 3px 8px #70404b12;
+        }
+        .word-chip:hover { transform: translateY(-2px); background: #ffeef2; }
+        .word-chip.placed { background: #f6e2e4; border-color: var(--rose); }
+
+        /* ================= DÍA 8: Rompecabezas deslizante ================= */
+        .sliding-grid {
+            display: grid; grid-template-columns: repeat(3, 86px); grid-template-rows: repeat(3, 86px);
+            gap: 6px; justify-content: center; margin: 10px auto 12px;
+            padding: 10px; border-radius: 18px; background: #f5e6e4; border: 1px solid #e1b9bd;
+            width: max-content;
+        }
+        .tile-btn {
+            border: 1px solid #dfbac0; border-radius: 12px;
+            background: linear-gradient(145deg, #fffdf9, #fcecef);
+            color: var(--wine); font-family: Georgia, serif;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            cursor: pointer; transition: transform .15s, background .15s;
+            box-shadow: 0 4px 10px #70404b14; padding: 4px;
+        }
+        .tile-btn:hover { transform: scale(1.03); background: #fff3f6; }
+        .tile-btn .t-ico { font-size: 22px; line-height: 1.1; }
+        .tile-btn .t-txt { font-size: 11px; margin-top: 3px; color: #8f5c69; }
+        .tile-btn .t-num { font: bold 9px Arial, sans-serif; color: var(--sage); }
+        .tile-empty { border-radius: 12px; background: #ebd7d5; border: 1px dashed #cfa8ae; }
+
+        /* ================= DÍA 9: Rompecabezas 20 piezas (5x4) de foto ================= */
+        .puzzle20-controls {
+            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-bottom: 10px;
+        }
+        .puzzle20-board {
+            display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 1fr);
+            gap: 3px; width: min(100%, 400px); aspect-ratio: 5 / 4; margin: 0 auto 10px;
+            padding: 6px; border-radius: 14px; background: #f3e2e4; border: 1.5px solid #dfbac0;
+            box-shadow: inset 0 2px 10px #70404b14;
+        }
+        .p20-slot {
+            position: relative; border-radius: 6px; border: 1px dashed #cfa6ae; background: #fffaf8;
+            overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: transform .15s, border-color .15s;
+        }
+        .p20-slot:hover { border-color: var(--wine); }
+        .p20-slot.filled { border-style: solid; border-color: #fffdf9; }
+        .p20-slot.locked { border-color: var(--sage); box-shadow: inset 0 0 0 2px var(--sage); cursor: default; }
+        .p20-slot-num {
+            font: bold 10px Arial, sans-serif; color: #c79ca4; pointer-events: none;
+        }
+        .puzzle20-tray {
+            display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+            padding: 10px; border-radius: 14px; background: #fff8f9; border: 1px solid #e7c9cb;
+            min-height: 76px; max-width: 440px; margin: 0 auto;
+        }
+        .p20-piece {
+            width: 58px; height: 46px; border-radius: 7px; border: 2px solid #fffdf9;
+            box-shadow: 0 3px 8px #70404b24; cursor: pointer; transition: transform .15s, box-shadow .15s;
+            background-repeat: no-repeat;
+        }
+        .p20-piece:hover { transform: translateY(-2px) scale(1.04); }
+        .p20-piece.selected {
+            box-shadow: 0 0 0 3px var(--wine), 0 6px 14px #70404b38; transform: scale(1.08);
+        }
+        .p20-piece-fill {
+            width: 100%; height: 100%; background-repeat: no-repeat;
+        }
+
+        /* ================= DÍA 10: Memorama de símbolos ================= */
+        .memo-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+            max-width: 340px; margin: 10px auto;
+        }
+        .memo-card {
+            aspect-ratio: 1; border-radius: 14px; border: 1px solid #e1b9bd;
+            background: linear-gradient(135deg, #f3d7dd, #e8bcc6);
+            color: var(--wine); font-size: 24px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: transform .2s, background .2s;
+            box-shadow: 0 4px 10px #70404b12;
+        }
+        .memo-card.flipped, .memo-card.matched {
+            background: #fffdf9; border-color: var(--gold); transform: scale(1.03);
+        }
+        .memo-card.matched { background: #f2f6ef; border-color: var(--sage); }
+
+        /* ================= DÍA 11: Máquina del tiempo ================= */
+        .tm-console {
+            max-width: 440px; margin: 10px auto; padding: 18px 16px; border-radius: 22px;
+            background: linear-gradient(160deg, #1b2238, #2b1e35 55%, #3c2233);
+            border: 2px solid #d7b77a; color: #fff8f0;
+            box-shadow: 0 16px 36px #1f142944, inset 0 0 24px rgba(215, 183, 122, 0.16);
+        }
+        .tm-top-dial {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 7px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(215, 183, 122, 0.4); margin-bottom: 12px;
+            font: bold 11px "Courier New", monospace; letter-spacing: 1.5px; color: #ffe49e;
+        }
+        .tm-screen {
+            position: relative; min-height: 215px; padding: 20px 16px; border-radius: 16px;
+            background: radial-gradient(circle at 50% 20%, rgba(255, 224, 150, 0.14), rgba(13, 17, 30, 0.92));
+            border: 1px solid rgba(255, 232, 179, 0.28); overflow: hidden;
+            transition: opacity .3s ease, transform .3s ease;
+        }
+        .tm-screen.warping {
+            animation: timeWarp .55s ease;
+        }
+        @keyframes timeWarp {
+            0% { opacity: 1; filter: blur(0px); transform: scale(1); }
+            45% { opacity: 0.25; filter: blur(6px); transform: scale(0.95); }
+            100% { opacity: 1; filter: blur(0px); transform: scale(1); }
+        }
+        .tm-era-badge {
+            display: inline-block; padding: 4px 12px; border-radius: 999px;
+            background: rgba(215, 183, 122, 0.2); border: 1px solid #d7b77a;
+            font: bold 10px Arial, sans-serif; letter-spacing: 1.6px; text-transform: uppercase;
+            color: #ffe8a3; margin-bottom: 8px;
+        }
+        .tm-icon { font-size: 36px; margin: 4px 0; }
+        .tm-title { font-size: 20px; color: #ffdbe3; margin: 4px 0 8px; font-weight: normal; }
+        .tm-desc { font-size: 14.5px; line-height: 1.68; color: #f3ecee; font-style: italic; margin: 0; }
+        .tm-tabs {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px;
+        }
+        .tm-tab-btn {
+            border: 1px solid rgba(215, 183, 122, 0.55); border-radius: 14px;
+            background: rgba(255, 255, 255, 0.08); color: #ffe9b8; padding: 9px 6px;
+            font: bold 11.5px Arial, sans-serif; cursor: pointer; transition: .2s;
+        }
+        .tm-tab-btn:hover { background: rgba(215, 183, 122, 0.24); }
+        .tm-tab-btn.active {
+            background: linear-gradient(135deg, #e5c37b, #c59b4b); color: #2b1822; border-color: #ffe8a8;
+        }
+
+        /* ================= DÍA 12: Poema oculto de invierno ================= */
+        .frost-wrap {
+            position: relative; max-width: 390px; min-height: 215px; margin: 10px auto;
+            border-radius: 16px; border: 1px solid #d5e2ec; overflow: hidden;
+            background: linear-gradient(160deg, #f5f9fc, #fff8f9);
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .frost-poem-hidden {
+            font-size: 15.5px; line-height: 1.75; color: var(--wine); font-style: italic;
+            white-space: pre-line; text-align: center;
+        }
+        #frost-canvas {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            touch-action: none; cursor: grab; border-radius: 16px;
+        }
+
+        /* ================= DÍA 13: Sopa de letras ================= */
+        .ws-grid {
+            display: grid; grid-template-columns: repeat(9, 28px); gap: 3px;
+            justify-content: center; margin: 8px auto 10px; user-select: none;
+        }
+        .ws-cell {
+            width: 28px; height: 28px; border-radius: 7px; border: 1px solid #e7c9cb;
+            background: #fffdf9; color: var(--ink); font: bold 13px Arial, sans-serif;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            transition: .15s;
+        }
+        .ws-cell.selected { background: #f8d4dc; border-color: var(--wine); color: var(--wine); transform: scale(1.06); }
+        .ws-cell.found { background: #e6efe3; border-color: var(--sage); color: #3c5435; }
+        .ws-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+        .ws-tag {
+            padding: 4px 10px; border-radius: 12px; font: 11px Arial, sans-serif;
+            border: 1px solid #e1b9bd; background: #fff8f9; color: var(--wine);
+        }
+        .ws-tag.done { text-decoration: line-through; background: #e6efe3; border-color: var(--sage); color: var(--sage); }
+
+        /* ================= DÍA 14: Árbol mágico grande + ventana emergente ================= */
+        .tree-stage {
+            position: relative; width: min(100%, 400px); height: 420px; margin: 8px auto;
+            border-radius: 22px;
+            background: radial-gradient(circle at 50% 18%, #243663 0%, #121c38 58%, #090e1d 100%);
+            overflow: hidden; border: 2px solid #d7b77a88;
+            box-shadow: 0 16px 36px #0c122444, inset 0 0 35px rgba(255, 232, 160, 0.12);
+        }
+        .tree-snow-dot {
+            position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.78);
+            pointer-events: none; animation: snowFall var(--sdur, 6s) linear var(--sdel, 0s) infinite;
+        }
+        @keyframes snowFall {
+            0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(430px) translateX(14px); opacity: 0; }
+        }
+        .tree-ground {
+            position: absolute; bottom: 0; left: -10%; width: 120%; height: 46px;
+            border-radius: 50% 50% 0 0;
+            background: linear-gradient(180deg, #eef5fc, #cfdceb);
+        }
+        .tree-svg {
+            position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+        }
+        .tree-garland-path {
+            fill: none; stroke: rgba(255, 226, 138, 0.55); stroke-width: 2.2;
+            stroke-dasharray: 5 5; animation: garlandGlow 2.4s ease-in-out infinite alternate;
+        }
+        @keyframes garlandGlow {
+            from { stroke: rgba(255, 226, 138, 0.35); }
+            to { stroke: rgba(255, 244, 196, 0.95); }
+        }
+        .tree-star-top {
+            position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+            font-size: 40px; line-height: 1; color: #ffe787;
+            text-shadow: 0 0 18px #ffd24c, 0 0 34px rgba(255, 210, 76, 0.8);
+            cursor: pointer; z-index: 6; border: 0; background: transparent; padding: 0;
+            animation: starPulseBig 2.2s ease-in-out infinite;
+        }
+        @keyframes starPulseBig {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(0deg); }
+            50% { transform: translateX(-50%) scale(1.18) rotate(6deg); }
+        }
+        .tree-orn-btn {
+            position: absolute; transform: translate(-50%, -50%);
+            width: 30px; height: 30px; border-radius: 50%;
+            border: 2px solid rgba(255, 250, 232, 0.9);
+            cursor: pointer; font-size: 13px; color: #fffdf9;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 14px var(--glow, rgba(255, 232, 165, 0.85)), inset -3px -4px 6px rgba(0, 0, 0, 0.25);
+            transition: transform .22s ease, box-shadow .22s ease;
+            padding: 0; z-index: 5;
+            animation: ornSway 3.2s ease-in-out var(--odel, 0s) infinite alternate;
+        }
+        @keyframes ornSway {
+            from { transform: translate(-50%, -50%) rotate(-5deg); }
+            to { transform: translate(-50%, -50%) rotate(5deg); }
+        }
+        .tree-orn-btn:hover {
+            transform: translate(-50%, -50%) scale(1.26) !important;
+            box-shadow: 0 0 22px #fff2b2;
+        }
+        .tree-orn-btn.lit {
+            box-shadow: 0 0 20px #fff3b8, 0 0 32px var(--glow, #ffd86b);
+        }
+        /* Ventana emergente dentro del árbol (sin texto abajo) */
+        .tree-popup {
+            position: absolute; inset: 0; background: rgba(10, 15, 30, 0.72);
+            backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;
+            padding: 18px; z-index: 20; animation: popIn .28s ease;
+        }
+        .tree-popup-card {
+            width: min(92%, 310px); padding: 22px 18px 18px; border-radius: 18px;
+            background: #fffdf9; border: 2px solid var(--gold);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); text-align: center; color: var(--ink);
+        }
+        .tree-popup-ico { font-size: 30px; margin-bottom: 6px; }
+        .tree-popup-title { font: bold 13px Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: var(--wine); margin-bottom: 8px; }
+        .tree-popup-msg { font-size: 15px; line-height: 1.65; font-style: italic; color: var(--ink); margin: 0 0 14px; }
+
+        /* ================= DÍA 15: Pared de Polaroids ================= */
+        .polaroid-toolbar {
+            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px;
+        }
+        .polaroid-wall {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+            max-width: 460px; margin: 0 auto; padding: 16px 14px; border-radius: 18px;
+            background: radial-gradient(circle at 20% 20%, #f9ece8, #efe0d6);
+            border: 1px solid #dfbac0; box-shadow: inset 0 3px 14px #70404b12;
+        }
+        @media(max-width:440px) {
+            .polaroid-wall { grid-template-columns: 1fr; }
+        }
+        .polaroid-card {
+            position: relative; background: #fffdf9; padding: 10px 10px 14px;
+            border-radius: 4px; border: 1px solid #ead7d9;
+            box-shadow: 0 8px 18px rgba(86, 60, 66, 0.16);
+            transform: rotate(var(--rot, -1.5deg)); transition: transform .2s ease;
+        }
+        .polaroid-card:hover { transform: rotate(0deg) scale(1.02); z-index: 3; }
+        .polaroid-pin {
+            position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
+            width: 14px; height: 14px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #f4a4b4, #a8465e);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+        }
+        .polaroid-photo-slot {
+            width: 100%; aspect-ratio: 1; background: #f6eaec; border: 1px dashed #d9a5b0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            overflow: hidden; cursor: pointer; position: relative; color: #9c6d78;
+        }
+        .polaroid-photo-slot img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .polaroid-caption {
+            width: 100%; border: 0; border-bottom: 1px dashed transparent; background: transparent;
+            text-align: center; font: italic 13px Georgia, serif; color: var(--wine);
+            margin-top: 9px; padding: 2px 4px; outline: none;
+        }
+        .polaroid-caption:focus { border-bottom-color: var(--rose); }
+
+        /* ================= DÍA 16: Vinilo con canción personalizada ================= */
+        .vinyl-box-wrap {
+            max-width: 410px; margin: 10px auto; padding: 20px 16px; border-radius: 20px;
+            background: linear-gradient(145deg, #fdf3f4, #f5e8dc); border: 1px solid #dfbac0;
+            box-shadow: 0 10px 24px #70404b14;
+        }
+        .vinyl-stage {
+            position: relative; width: 176px; height: 176px; margin: 0 auto 14px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .vinyl-record {
+            width: 168px; height: 168px; border-radius: 50%;
+            background:
+                repeating-radial-gradient(circle, #1c191d 0px, #1c191d 3px, #2b262c 4px, #181519 6px);
+            box-shadow: 0 12px 26px rgba(34, 18, 24, 0.35), inset 0 0 0 3px #3a333b;
+            display: flex; align-items: center; justify-content: center; position: relative;
+        }
+        .vinyl-record::before {
+            content: ""; position: absolute; inset: 10px; border-radius: 50%;
+            background: conic-gradient(from 30deg, transparent 0deg, rgba(255,255,255,0.14) 35deg, transparent 70deg, transparent 180deg, rgba(255,255,255,0.12) 215deg, transparent 250deg);
+            pointer-events: none;
+        }
+        .vinyl-label {
+            width: 62px; height: 62px; border-radius: 50%;
+            background: radial-gradient(circle, #fffdf9 14%, #d98c9b 16%, #8f3f56 100%);
+            border: 2px solid #f5deb3; display: flex; align-items: center; justify-content: center;
+            color: #fff8e7; font-size: 16px; z-index: 2;
+        }
+        .vinyl-record.spinning { animation: spinDisc 3.6s linear infinite; }
+        .vinyl-arm {
+            position: absolute; top: 4px; right: 4px; width: 12px; height: 92px;
+            background: linear-gradient(90deg, #d8d2d4, #ffffff, #b8afb2);
+            border-radius: 6px; transform-origin: top center;
+            transform: rotate(-28deg); transition: transform .5s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 4;
+        }
+        .vinyl-arm::before {
+            content: ""; position: absolute; top: -6px; left: -6px; width: 24px; height: 24px;
+            border-radius: 50%; background: #79384c; border: 2px solid #e7c9cb;
+        }
+        .vinyl-arm.playing { transform: rotate(16deg); }
+        @keyframes spinDisc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .vinyl-controls {
+            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px;
+        }
+        .vinyl-track-name {
+            font: bold 13px Georgia, serif; color: var(--wine); margin: 6px 0 10px;
+            word-break: break-word;
+        }
+        .vinyl-progress {
+            width: 100%; accent-color: var(--wine); margin-top: 10px; cursor: pointer;
+        }
+
+        /* ================= DÍA 17: Habitación miniatura decorable ================= */
+        .mini-room-stage {
+            position: relative; width: min(100%, 420px); height: 290px; margin: 10px auto;
+            border-radius: 18px; border: 2px solid #dfbac0; overflow: hidden;
+            background: linear-gradient(180deg, #fae8ec 0%, #f5dde2 68%, #d7b496 68%, #c69f7e 100%);
+            box-shadow: 0 10px 24px #70404b18; user-select: none; touch-action: none;
+            transition: filter .3s ease, background .3s ease;
+        }
+        .mini-room-stage.warm-lights {
+            box-shadow: inset 0 0 60px rgba(255, 214, 120, 0.55), 0 10px 24px #70404b22;
+        }
+        .mini-room-stage.night-lights {
+            background: linear-gradient(180deg, #2d2538 0%, #3d304b 68%, #6d5342 68%, #584133 100%);
+            box-shadow: inset 0 0 70px rgba(255, 206, 107, 0.45);
+        }
+        .room-window {
+            position: absolute; top: 26px; left: 26px; width: 84px; height: 96px;
+            border-radius: 10px; border: 4px solid #fffdf9;
+            background: linear-gradient(180deg, #cfe8fa, #eef7ff);
+            display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); pointer-events: none;
+        }
+        .mini-room-stage.night-lights .room-window {
+            background: linear-gradient(180deg, #131b36, #24335c);
+        }
+        .room-window div { border: 1px solid rgba(255, 255, 255, 0.7); }
+        .room-fairy-lights {
+            position: absolute; top: 6px; left: 0; width: 100%; display: flex;
+            justify-content: space-around; font-size: 15px; pointer-events: none;
+            filter: drop-shadow(0 0 8px #ffd56b);
+        }
+        .room-item {
+            position: absolute; transform: translate(-50%, -50%); cursor: grab;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 5; transition: transform .1s;
+        }
+        .room-item:active { cursor: grabbing; transform: translate(-50%, -50%) scale(1.1); z-index: 12; }
+        .room-item-emoji { font-size: 38px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.18)); }
+        .room-frame {
+            padding: 4px; background: #fffdf9; border: 2px solid #d7b77a; border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .room-frame img {
+            width: 54px; height: 54px; object-fit: cover; display: block;
+        }
+        .room-palette {
+            display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px;
+        }
+
+        /* ================= DÍA 18: Jardín realista que florece ================= */
+        .garden-stage {
+            position: relative; width: min(100%, 430px); height: 320px; margin: 10px auto;
+            border-radius: 20px; overflow: hidden; border: 1.5px solid #c9d9c5;
+            box-shadow: 0 14px 30px rgba(56, 78, 54, 0.2);
+        }
+        #garden-canvas {
+            display: block; width: 100%; height: 100%; cursor: pointer;
+        }
+        .garden-hud {
+            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 10px;
+        }
+
+        /* ================= DÍA 19: Frasco de luciérnagas animado ================= */
+        .firefly-stage {
+            position: relative; width: min(100%, 400px); height: 340px; margin: 10px auto;
+            border-radius: 22px; overflow: hidden;
+            background: radial-gradient(circle at 50% 35%, #162238 0%, #0b1120 65%, #060912 100%);
+            border: 1.5px solid #d7b77a66;
+            box-shadow: 0 16px 36px rgba(6, 10, 20, 0.45);
+        }
+        #firefly-canvas {
+            display: block; width: 100%; height: 100%; cursor: pointer;
+        }
+        .firefly-quote {
+            position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+            width: 88%; padding: 8px 12px; border-radius: 12px;
+            background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255, 232, 150, 0.35);
+            color: #fff6cf; font: italic 13px Georgia, serif; pointer-events: none;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ================= DÍA 20: Completa las rimas ================= */
+        .rhyme-card {
+            max-width: 410px; margin: 10px auto; padding: 16px; border-radius: 16px;
+            background: #fff8f9; border: 1px solid #e7c9cb;
+        }
+        .rhyme-stanza { font-size: 16px; line-height: 1.75; color: var(--wine); font-style: italic; margin: 0 0 12px; white-space: pre-line; }
+        .rhyme-options { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+        /* ================= DÍA 21: Frasco de 12 motivos ================= */
+        .jar-stage {
+            position: relative; width: 190px; height: 225px; margin: 12px auto;
+            cursor: pointer; transition: transform .2s;
+        }
+        .jar-stage:hover { transform: scale(1.03); }
+        .jar-lid {
+            width: 104px; height: 22px; margin: 0 auto; border-radius: 8px 8px 3px 3px;
+            background: linear-gradient(135deg, #e5c687, #c6a15b); border: 1px solid #b58d46;
+        }
+        .jar-neck {
+            width: 92px; height: 14px; margin: 0 auto; background: #eef6fa; border-inline: 2px solid #c7dce6;
+        }
+        .jar-body {
+            position: relative; width: 170px; height: 180px; margin: 0 auto;
+            border-radius: 28px 28px 36px 36px; border: 2px solid #c7dce6;
+            background: linear-gradient(145deg, rgba(255,255,255,.85), rgba(235,245,250,.65));
+            box-shadow: inset 0 0 18px rgba(255,255,255,.9), 0 10px 20px #70404b14;
+            overflow: hidden;
+        }
+        .jar-tag {
+            position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+            padding: 3px 10px; border-radius: 10px; background: #fff6f3; border: 1px solid #e1b9bd;
+            font: 10px Arial, sans-serif; color: var(--wine); letter-spacing: 1px; z-index: 3; white-space: nowrap;
+        }
+        .jar-paper {
+            position: absolute; width: 26px; height: 13px; border-radius: 4px;
+            border: 1px solid #dfb4bd; transition: transform .3s, opacity .3s;
+        }
+        .jar-paper.taken { opacity: 0; transform: translateY(-40px) scale(.5) !important; }
+        .jar-note-display {
+            max-width: 390px; margin: 10px auto 0; padding: 14px; border-radius: 15px;
+            background: #fffdf9; border: 1px dashed var(--rose); color: var(--wine);
+            font-size: 15px; line-height: 1.65; font-style: italic; min-height: 56px;
+        }
+
+        /* ================= DÍA 22: Carta con candado ================= */
+        .lock-card {
+            max-width: 370px; margin: 10px auto; padding: 18px; border-radius: 18px;
+            background: linear-gradient(160deg, #fff8f9, #f7ece4); border: 1px solid #dfbac0;
+        }
+        .padlock-shackle {
+            width: 58px; height: 42px; margin: 0 auto -6px;
+            border: 7px solid #d7b77a; border-bottom: 0; border-radius: 30px 30px 0 0;
+            transition: transform .4s ease;
+        }
+        .padlock-shackle.unlocked { transform: translateY(-12px) rotate(-14deg); }
+        .padlock-body {
+            width: 112px; height: 86px; margin: 0 auto 12px; border-radius: 16px;
+            background: linear-gradient(135deg, #e5c687, #c7a158);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: #fffdf9; box-shadow: 0 8px 18px #70404b22;
+        }
+        .lock-digits {
+            display: flex; gap: 8px; justify-content: center; margin: 12px 0;
+        }
+        .lock-digit-col {
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+        }
+        .lock-step-btn {
+            width: 38px; height: 24px; border-radius: 8px; border: 1px solid #e1b9bd;
+            background: #fffdf9; color: var(--wine); cursor: pointer; font-size: 11px;
+        }
+        .lock-digit-val {
+            width: 42px; height: 48px; border-radius: 10px; border: 1.5px solid var(--gold);
+            background: #fffdf9; color: var(--wine); font: bold 22px Georgia, serif;
+            display: flex; align-items: center; justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header>
+            <div class="eyebrow">Para el Amor de mi Vida :3</div>
+            <h1>A December<br><em>for Eli</em> ♡</h1>
+            <p class="intro">Veinticuatro pequeños motivos para recordarte lo que vales para mí, love of my life<br>Uno
+                por cada día hasta Navidad :3 teamo mibidaaa.</p>
+            <div class="hint">ABRE UNA VENTANITA CADA DÍA · 1 — 24</div>
+        </header>
+        <main class="calendar" id="calendar"></main>
+        <footer>Hecho con cariño, especialmente para ti. ♡</footer>
+    </div>
+    <div class="overlay" id="overlay">
+        <article class="letter" role="dialog" aria-modal="true">
+            <button class="close" id="close" aria-label="Cerrar">×</button>
+            <div class="date" id="letter-date"></div>
+            <div id="gift-stage" class="gift-stage">
+                <div class="gift-wrap" id="gift-wrap" role="button" tabindex="0" aria-label="Abrir regalo">
+                    <div class="gift-base"></div>
+                    <div class="gift-lid"></div>
+                    <div class="gift-bow"></div>
+                </div>
+                <p>corazoncitooo</p><button class="open-gift" id="open-gift">Abrirrr yaaa!</button>
+            </div>
+            <div id="letter-content" class="letter-content hidden">
+                <h2 id="letter-title"></h2>
+                <div class="rule">✧ ❀ ✧</div>
+                <p class="message" id="letter-message"></p>
+
+                <!-- DÍA 6: Espacio -->
+                <div id="space-scene" class="space-scene hidden" role="button" tabindex="0" aria-label="Viaje por las estrellas del día 6">
+                    <svg class="route-line" id="star-route" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path id="star-path" d=""></path>
+                    </svg>
+                    <div id="bg-stars"></div>
+                    <div id="star-nodes"></div>
+                    <div id="spaceship" class="spaceship" aria-hidden="true">
+                        <svg viewBox="0 0 40 40">
+                            <polygon points="20,3 31,29 20,24 9,29" fill="#eef4ff" />
+                            <circle cx="20" cy="17" r="4" fill="#6ca6ff" />
+                            <polygon points="16,25 24,25 20,37" fill="#ffb86c" />
+                        </svg>
+                    </div>
+                    <div id="verse-caption" class="verse-caption"></div>
+                    <div id="tap-hint" class="tap-hint">Toca para avanzar a la siguiente estrella</div>
+                    <a id="spotify-link" class="spotify-btn hidden" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">
+                        Descubre el destino de la nave :3
+                    </a>
+                </div>
+
+                <!-- DÍA 3: Corazones -->
+                <div id="heart-game" class="heart-game hidden">
+                    <div class="heart-hud">
+                        <span>Corazones atrapados: <strong id="heart-score">0</strong> / 10</span>
+                        <span>Tiempo: <strong id="heart-timer">30</strong>s</span>
+                    </div>
+                    <div class="heart-arena" id="heart-arena" aria-label="Atrapa 10 corazones"></div>
+                    <p class="heart-tip">Toca o haz clic en 10 corazones para desbloquear el mensaje del día 3 </p>
+                </div>
+
+                <!-- DÍA 4: Crucigrama -->
+                <div id="crossword-box" class="crossword-box hidden">
+                    <div class="cw-scroll">
+                        <div class="cw-grid" id="cw-grid" role="grid" aria-label="Crucigrama del día 4"></div>
+                    </div>
+                    <ul class="cw-clues" id="cw-clues"></ul>
+                    <div class="cw-actions">
+                        <button type="button" id="cw-check" class="cw-btn">Comprobarrr</button>
+                        <button type="button" id="cw-clear" class="cw-btn cw-btn-soft">Limpiar todito</button>
+                    </div>
+                    <p class="cw-feedback" id="cw-feedback"></p>
+                </div>
+
+                <!-- DÍA 5: Dibujo -->
+                <div id="draw-box" class="draw-box hidden">
+                    <div class="draw-prompt-bar">
+                        <p class="draw-prompt" id="draw-prompt">RetoooooOOoo: Dibuja una medusa o un tulipán corachonchin jsjsj</p>
+                        <button type="button" id="draw-new-prompt" class="draw-mini-btn">Cambiar reto</button>
+                    </div>
+                    <div class="draw-toolbar" aria-label="Herramientas de dibujo">
+                        <button type="button" class="draw-color active" data-color="#79384c" style="background:#79384c" aria-label="Color vino"></button>
+                        <button type="button" class="draw-color" data-color="#d98c9b" style="background:#d98c9b" aria-label="Color rosa"></button>
+                        <button type="button" class="draw-color" data-color="#71836a" style="background:#71836a" aria-label="Color salvia"></button>
+                        <button type="button" class="draw-color" data-color="#d7b77a" style="background:#d7b77a" aria-label="Color dorado"></button>
+                        <button type="button" class="draw-color" data-color="#563c42" style="background:#563c42" aria-label="Color tinta"></button>
+                        <button type="button" id="draw-eraser" class="draw-mini-btn">Borrador</button>
+                        <button type="button" id="draw-clear" class="draw-mini-btn">Limpiar</button>
+                    </div>
+                    <canvas id="draw-canvas" class="draw-canvas" width="380" height="240" aria-label="Lienzo táctil para dibujar"></canvas>
+                    <div class="draw-footer">
+                        <button type="button" id="draw-save" class="draw-btn draw-btn-soft">Descargar dibujo</button>
+                        <button type="button" id="draw-done" class="draw-btn">Ver mi sorpresa ♡</button>
+                    </div>
+                    <p class="draw-feedback" id="draw-feedback"></p>
+                    <div id="my-funny-drawing" class="my-funny-drawing hidden">
+                        <p class="my-drawing-caption" id="my-drawing-caption">Y así me quedó a mí intentando lo mismo... no me juzgues tanto 😭</p>
+                        <img id="my-drawing-img" class="my-drawing-img" alt="Mi dibujo chistoso del día 5">
+                    </div>
+                </div>
+
+                <!-- DÍA 2: Ramo de peonías -->
+                <div id="peony-scene" class="peony-scene">
+                    <div class="peony-bouquet">
+                        <div class="peony-stems"></div>
+                        <div class="peony-flower flower-one">
+                            <span class="petal p1"></span><span class="petal p2"></span>
+                            <span class="petal p3"></span><span class="petal p4"></span>
+                            <span class="petal p5"></span><span class="petal p6"></span>
+                            <span class="petal p7"></span><span class="petal p8"></span>
+                            <span class="peony-center"></span>
+                        </div>
+                        <div class="peony-flower flower-two">
+                            <span class="petal p1"></span><span class="petal p2"></span>
+                            <span class="petal p3"></span><span class="petal p4"></span>
+                            <span class="petal p5"></span><span class="petal p6"></span>
+                            <span class="petal p7"></span><span class="petal p8"></span>
+                            <span class="peony-center"></span>
+                        </div>
+                        <div class="peony-flower flower-three">
+                            <span class="petal p1"></span><span class="petal p2"></span>
+                            <span class="petal p3"></span><span class="petal p4"></span>
+                            <span class="petal p5"></span><span class="petal p6"></span>
+                            <span class="petal p7"></span><span class="petal p8"></span>
+                            <span class="peony-center"></span>
+                        </div>
+                        <div class="bouquet-ribbon">♡</div>
+                    </div>
+                    <div class="floating-petals">
+                        <i>✦</i><i>♡</i><i>✧</i><i>✦</i><i>♡</i>
+                    </div>
+                </div>
+                <div id="peony-poem" class="peony-poem">
+                    <p>
+        Cuando el cielo se apaga como una brasa lenta
+
+
+y el sol derrama miel sobre el horizonte cansado,
+
+
+la tarde se convierte en un lienzo de cobre y violeta
+
+
+donde el día respira antes de quedar callado.
+
+
+
+En medio de ese oro que se vuelve penumbra,
+
+
+aparece tu sombra con la calma de un río,
+
+
+con cascadas de noche cayendo por tus hombros,
+
+
+un pelo negro y suave que desafía al frío.
+
+
+
+Es tinta derramada sobre seda de brisa,
+
+
+es un abismo quieto donde duerme la luz,
+
+
+un manto de terciopelo que guarda los secretos
+
+
+de la hora más dulce entre la tarde y la cruz.
+
+
+
+Pero el verdadero milagro ocurre cuando miras,
+
+
+porque en tus ojos brilla una chispa traviesa,
+
+
+dos luceros risueños que encienden la penumbra
+
+
+como faros pequeños rompiendo la tristeza.
+
+
+
+Son dos lunas gemelas que se ríen del mundo,
+
+
+dos esquinas de cielo donde habita la alegría,
+
+
+un idioma sin palabras que convierte el ocaso
+
+
+en la mejor promesa de todo el mediodía.
+
+
+
+Así se va la tarde, pintada de colores,
+
+
+mientras tu pelo oscuro se mece con el viento
+
+
+y tus ojos risueños me dejan en el pecho
+
+
+el eco más bonito de un instante perfecto.
+                    </p>
+                </div>
+
+                <!-- DÍA 7: Ordena el verso -->
+                <div id="day7-box" class="game-box hidden">
+                    <p class="game-sub">Toca las palabritas en el orden correcto para armar este verso secreto ♡</p>
+                    <div id="d7-target" class="verse-order-target"></div>
+                    <div id="d7-pool" class="verse-order-pool"></div>
+                    <div class="cw-actions">
+                        <button type="button" id="d7-check" class="cute-btn primary">Comprobar jsiissj</button>
+                        <button type="button" id="d7-reset" class="cute-btn soft">Reiniciar</button>
+                    </div>
+                    <p id="d7-feedback" class="game-feedback"></p>
+                </div>
+
+                <!-- DÍA 8: Rompecabezas deslizante -->
+                <div id="day8-box" class="game-box hidden">
+                    <p class="game-sub">Ordena las 8 piecitas de nuestra historia deslizando hacia el espacio vacío (1 al 8) ♡</p>
+                    <div id="d8-grid" class="sliding-grid"></div>
+                    <div class="cw-actions">
+                        <button type="button" id="d8-shuffle" class="cute-btn soft">Mezclar de nuevo</button>
+                    </div>
+                    <p id="d8-feedback" class="game-feedback"></p>
+                </div>
+
+                <!-- DÍA 9: Rompecabezas de 20 piezas de una foto nuestra -->
+                <div id="day9-box" class="game-box hidden">
+                    <p class="game-sub">Arma nuestro rompecabezas de 20 piezas: selecciona una pieza abajo y toca el lugar donde va ♡</p>
+                    <div class="puzzle20-controls">
+                        <input type="file" id="d9-photo-input" accept="image/*" class="hidden">
+                        <button type="button" id="d9-shuffle" class="cute-btn soft">Mezclar piezas</button>
+                    </div>
+                    <div id="d9-board" class="puzzle20-board" aria-label="Tablero de rompecabezas de 20 piezas"></div>
+                    <div id="d9-tray" class="puzzle20-tray" aria-label="Piezas desordenadas"></div>
+                    <p id="d9-feedback" class="game-feedback"></p>
+                </div>
+
+                <!-- DÍA 10: Memorama de símbolos -->
+                <div id="day10-box" class="game-box hidden">
+                    <p class="game-sub">Encuentra los 6 pares de símbolos que son muy nuestros ♡</p>
+                    <div id="d10-grid" class="memo-grid"></div>
+                    <p id="d10-feedback" class="game-feedback"></p>
+                </div>
+
+                <!-- DÍA 11: Máquina del tiempo (Pasado, Presente, Futuro) -->
+                <div id="day11-box" class="game-box hidden">
+                    <p class="game-sub">Viaja por nuestra línea temporal y descubre 3 momentos especiales</p>
+                    <div class="tm-console">
+                        <div class="tm-top-dial">
+                            <span>CRONO-MÁQUINA ♡</span>
+                            <span id="d11-year">AÑO · 2023–2026</span>
+                        </div>
+                        <div class="tm-screen" id="d11-screen">
+                            <div class="tm-era-badge" id="d11-badge">PASADO</div>
+                            <div class="tm-icon" id="d11-icon"></div>
+                            <h3 class="tm-title" id="d11-title"></h3>
+                            <p class="tm-desc" id="d11-desc"></p>
+                        </div>
+                        <div class="tm-tabs">
+                            <button type="button" class="tm-tab-btn active" data-era="0"> Pasado</button>
+                            <button type="button" class="tm-tab-btn" data-era="1"> Presente</button>
+                            <button type="button" class="tm-tab-btn" data-era="2"> Futuro</button>
+                        </div>
+                    </div>
+                    <p id="d11-feedback" class="game-feedback"></p>
+                </div>
+
+                <!-- DÍA 12: Poema oculto de invierno -->
+                <div id="day12-box" class="game-box hidden">
+                    <p class="game-sub">Pasa tu dedito sobre la escarcha de invierno para descubrir algo jijijiijijiji</p>
+                    <div class="frost-wrap" id="d12-wrap">
+                        <div class="frost-poem-hidden">Aunque el frío de diciembre congele la ciudad,
+tus abrazos son mi invierno favorito,
+donde tus ojitos risueños me devuelven la paz
+y cada latido mío lleva tu nombre escrito.</div>
+                        <canvas id="frost-canvas" width="390" height="220"></canvas>
+                    </div>
+                    <p id="d12-feedback" class="game-feedback">Desliza para limpiar la nieve...</p>
+                </div>
+
+                <!-- DÍA 13: Sopa de letras -->
+                <div id="day13-box" class="game-box hidden">
+                    <p class="game-sub">Toca las letras en orden para encontrar nuestras 6 palabras escondidas ♡</p>
+                    <div id="d13-tags" class="ws-tags"></div>
+                    <div id="d13-grid" class="ws-grid"></div>
+                    <div class="cw-actions">
+                        <button type="button" id="d13-clear" class="cute-btn soft">Limpiar selección</button>
+                    </div>
+                    <p id="d13-feedback" class="game-feedback"></p>
+                </div>
+
+                <!-- DÍA 14: Árbol mágico animado con 10 esferas y estrella en ventana -->
+                <div id="day14-box" class="game-box hidden">
+                    <p class="game-sub">Toca cada una de las 10 esferitas o la estrella brillante para abrir su mensaje mibida</p>
+                    <div class="tree-stage" id="d14-tree">
+                        <div id="d14-snow"></div>
+                        <svg class="tree-svg" viewBox="0 0 400 420" preserveAspectRatio="none">
+                            <!-- Tronco -->
+                            <rect x="176" y="348" width="48" height="44" rx="6" fill="#684130" />
+                            <!-- Follaje frondoso en 4 niveles -->
+                            <polygon points="200,152 62,354 338,354" fill="#1e4936" />
+                            <polygon points="200,115 84,292 316,292" fill="#275c44" />
+                            <polygon points="200,80 110,225 290,225" fill="#316f53" />
+                            <polygon points="200,48 138,155 262,155" fill="#3c8363" />
+                            <!-- Guirnaldas luminosas -->
+                            <path class="tree-garland-path" d="M 152 135 Q 200 158 248 135" />
+                            <path class="tree-garland-path" d="M 122 205 Q 200 236 278 205" />
+                            <path class="tree-garland-path" d="M 96 276 Q 200 315 304 276" />
+                            <path class="tree-garland-path" d="M 74 342 Q 200 382 326 342" />
+                        </svg>
+                        <div class="tree-ground"></div>
+                        <button type="button" class="tree-star-top" id="d14-star" title="Estrella del árbol">★</button>
+                        <div id="d14-ornaments"></div>
+
+                        <!-- Ventana emergente al tocar esfera o estrella -->
+                        <div id="d14-popup" class="tree-popup hidden">
+                            <div class="tree-popup-card">
+                                <div class="tree-popup-ico" id="d14-pop-ico"></div>
+                                <div class="tree-popup-title" id="d14-pop-title">Deseo</div>
+                                <p class="tree-popup-msg" id="d14-pop-msg"></p>
+                                <button type="button" id="d14-pop-close" class="cute-btn primary">Cerrar ventanita ♡</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DÍA 15: Pared de Polaroids -->
+                <div id="day15-box" class="game-box hidden">
+                    <p class="game-sub">Nuestra pared de Polaroids: toca cada cuadrito para poner fotos nuestras y escribirles dedicatorias 📸♡</p>
+                    <div class="polaroid-toolbar">
+                        <label class="cute-btn primary" for="d15-multi-input"> Subir varias fotos</label>
+                        <input type="file" id="d15-multi-input" accept="image/*" multiple class="hidden">
+                        <button type="button" id="d15-add-card" class="cute-btn">+ Agregar Polaroid</button>
+                    </div>
+                    <div id="d15-wall" class="polaroid-wall"></div>
+                    <p id="d15-feedback" class="game-feedback"></p>
+                </div>
+
+                <!-- DÍA 16: Tocadiscos de vinilo con canción personalizada -->
+                <div id="day16-box" class="game-box hidden">
+                    <p class="game-sub">Toca el vinilo amor mío</p>
+                    <div class="vinyl-box-wrap">
+                        <div class="vinyl-stage">
+                            <div class="vinyl-record" id="d16-disc">
+                                <div class="vinyl-label">♡</div>
+                            </div>
+                            <div class="vinyl-arm" id="d16-arm"></div>
+                        </div>
+                        <div class="vinyl-track-name" id="d16-track-name">Te dedico esta canción ♡</div>
+                        <div class="vinyl-controls">
+                            <button type="button" id="d16-play-toggle" class="cute-btn primary">▶ Reproducir</button>
+                        </div>
+                        <input type="range" id="d16-progress" class="vinyl-progress hidden" min="0" max="100" value="0">
+                        <audio id="d16-audio" preload="metadata"></audio>
+                    </div>
+                    <p id="d16-feedback" class="game-feedback"></p>
+                </div>
+
+                <!-- DÍA 17: Habitación miniatura decorable -->
+                <div id="day17-box" class="game-box hidden">
+                    <p class="game-sub">Decora nuestra habitación miniatura: arrastra muebles, cuadros, luces y pon fotos nuestras </p>
+                    <div class="mini-room-stage warm-lights" id="d17-room">
+                        <div class="room-fairy-lights hidden" id="d17-lights"><span>💡</span><span>✨</span><span>🟡</span><span>✨</span><span>💡</span><span>✨</span><span>🟡</span></div>
+                        <div class="room-window"><div></div><div></div><div></div><div></div></div>
+                    </div>
+                    <div class="room-palette">
+                        <button type="button" class="cute-btn soft" data-add-item="🛋️">🛋️ Sillón</button>
+                        <button type="button" class="cute-btn soft" data-add-item="🛏️">🛏️ Camita</button>
+                        <button type="button" class="cute-btn soft" data-add-item="🪴">🪴 Plantita</button>
+                        <button type="button" class="cute-btn soft" data-add-item="🖼️">🖼️ Cuadro</button>
+                        <button type="button" class="cute-btn soft" data-add-item="🧸">🧸 Peluche</button>
+                        <button type="button" class="cute-btn soft" data-add-item="🐱">🐱 Moshi</button>
+                        <button type="button" class="cute-btn soft" data-add-item="🐶">🐶 Rolly</button>
+                        <label class="cute-btn" for="d17-photo-input">📸 Cuadro con foto</label>
+                        <input type="file" id="d17-photo-input" accept="image/*" class="hidden">
+                        <button type="button" class="cute-btn soft" id="d17-lights-btn">💡 Luces</button>
+                        <button type="button" class="cute-btn soft" id="d17-reset">Reiniciar</button>
+                    </div>
+                    <p id="d17-feedback" class="game-feedback"></p>
+                </div>
+
+                <!-- DÍA 18: Jardín realista que florece -->
+                <div id="day18-box" class="game-box hidden">
+                    <p class="game-sub">Toca el jardín para plantar peonías y tulipanes, o deja que florezca bajo el sol</p>
+                    <div class="garden-stage">
+                        <canvas id="garden-canvas" width="430" height="320"></canvas>
+                    </div>
+                    <div class="garden-hud">
+                        <button type="button" id="d18-bloom-all" class="cute-btn primary">Hacer florecer todo</button>
+                        <button type="button" id="d18-replant" class="cute-btn soft">Volver a plantar</button>
+                    </div>
+                    <p id="d18-feedback" class="game-feedback"></p>
+                </div>
+
+                <!-- DÍA 19: Frasco de luciérnagas animado -->
+                <div id="day19-box" class="game-box hidden">
+                    <p class="game-sub">Toca el frasco de luciérnagas para ver cómo bailan e iluminan la noche </p>
+                    <div class="firefly-stage">
+                        <canvas id="firefly-canvas" width="400" height="340"></canvas>
+                        <div class="firefly-quote" id="d19-quote">Cada luciérnaga es un pensamiento mío hacia ti... ♡</div>
+                    </div>
+                    <p id="d19-feedback" class="game-feedback"></p>
+                </div>
+
+                <!-- DÍA 20: Completa las rimas -->
+                <div id="day20-box" class="game-box hidden">
+                    <p class="game-sub">Elige la palabra que completa cada estrofa con rima y ternura ✒️</p>
+                    <div class="rhyme-card">
+                        <p class="rhyme-stanza" id="d20-stanza"></p>
+                        <div class="rhyme-options" id="d20-options"></div>
+                    </div>
+                    <p id="d20-feedback" class="game-feedback"></p>
+                </div>
+
+                <!-- DÍA 21: Frasco de 12 motivos -->
+                <div id="day21-box" class="game-box hidden">
+                    <p class="game-sub">Toca el frasquito para sacar uno de los 12 papelitos doblados con motivos por los que te amo ♡</p>
+                    <div class="jar-stage" id="d21-jar" role="button" tabindex="0" aria-label="Sacar papelito del frasco">
+                        <div class="jar-lid"></div>
+                        <div class="jar-neck"></div>
+                        <div class="jar-body" id="d21-jar-body">
+                            <span class="jar-tag" id="d21-count">12 papelitos</span>
+                        </div>
+                    </div>
+                    <div class="jar-note-display" id="d21-note">Toca el frasco para sacar tu primer papelito... ✨</div>
+                </div>
+
+                <!-- DÍA 22: Carta con candado -->
+                <div id="day22-box" class="game-box hidden">
+                    <p class="game-sub">Pista: El día en que nuestra historia comenzó oficialmente (DD · MM) 🔒</p>
+                    <div class="lock-card">
+                        <div class="padlock-shackle" id="d22-shackle"></div>
+                        <div class="padlock-body">
+                            <span style="font-size:20px">♡</span>
+                            <span style="font:10px Arial,sans-serif;letter-spacing:1.5px">CLAVE</span>
+                        </div>
+                        <div class="lock-digits" id="d22-digits"></div>
+                        <button type="button" id="d22-unlock" class="cute-btn primary">Abrir candado 🗝️</button>
+                    </div>
+                    <p id="d22-feedback" class="game-feedback"></p>
+                </div>
+
+                <div class="signature">Con todo mi cariño ♡</div>
+            </div>
+        </article>
+    </div>
+    <script>
+        const surprises = [
+            ["Amor de mi vida", "Eli, ya empezó diciembre, nuestros segundo diciembre juntos, este año fué muy caótico, pasamos por un cambio bastante grande y que estés a mi lado aún vale más que cualquier tesoro que podría tener, has sido mi ayuda, mi compañera, mi familia y mi ángel de la guarda, gracias por tantos momentos, por todo lo que me regalaste y las sonrisas inolvidables que me hacen seguir intentándolo cada día :3, sé que hubo momentos difíciles, cada quién los tuvo y supimos como sobrellevarlo. Con el corazón en la mano te pido que te quedes a mi lado a pesar de todo lo que pase. Vives en todos y cada uno de mis pensamientos, estás presente en cada momento del día y de la noche, eres y siempre serás mi amor verdadero Eli. agradezco todos los días de sentir tu respiración, de poder amarte no solo físicamente, amarte por el alma tan hermosa que tienes, me enamoré de todo tu ser. Te amo y te amaré mucho más los años que nos faltan hermosa. tu mirada calma a las aguas turbulentas que hay en mi alma y aunque, tal vez no pueda hacerlo todo perfecto. para mí eres todo lo que existe y prueba de que el amor no solo es un mito, estoy viviendon en carne propia la dicha de tener a una mujer maravillosa, fuerte y única. Admito que todas estas palabras salen de mi corazón. Corazón que te pertenece y siempre te pertenecerá, adoro hasta al más mínimo detalle de tu existencia. como agua quieta me encantaría rosar tus labios con los míos, y como agua agresiva de ríos que se entrelazan, me encantaría abrazarte tan fuerte para no soltarte nunca amor mío. este es el comienzo uno de nuestros meses más significativos, espero y te gusten estos detalles, de este loco enamordado por tí. Eli Hermosa...Nunca terminaré de enamorarme de tí :3 "],
+            ["Un Poema que Nunca te Dije", "Te Adoro Eli"],
+            ["Pedacito de mi corazón :3", "Piciosaaaaa teamo mil diezmil millones, nunca lo olvides, gracias por completar el jueguito JAJAJAJ, agggg te extraño demasiadooooo, con este frío se me antoja estar abrazado contigo con 5 cobertores encimaaaaaa, y con rollycito picioso, el Moshi y bebe sjssjsh, bechito por guapa. TEAMO"],
+            ["Cosas que ambos sabemos jiji", "Gracias por hacer especiales tantas cosas."],
+            ["Dibujameeee", "la verdad es que, no queria opacar tu dibujo AHJAJAJAJ"],
+            ["Un Viaje", "Me gustan esas cosas sencillas que compartimos. Son pequeñas, sí, pero se quedan conmigo mucho más de lo que imaginas."],
+            ["Ahora unas palabras jiji", "¡Lo armaste perfecto, hermosaaaa!\n\n“Desde que llegaste a mi vida, hasta los días más grises tienen la luz de tu sonrisa.”\n\nCada palabra contigo siempre encuentra su lugar en mi corazón. Teamo infinito :3"],
+            ["Piezas de nosotros", "¡Completaste el rompecabezas!\n\nAsí como cada pieza encajó en su sitio, tú encajas perfectamente en mi vida, en mis planes y en cada uno de mis sueños. Me complementas amor..."],
+            ["20 Piezas... :3", "¡Armaste nuestra foto completa!\n\nCada pedacito de nuestra historia tiene sentido cuando estamos juntos. No importa cuántas piezas tenga la vida, contigo siempre se arma el cuadro más bonito de todos. Teamo Eli ♡"],
+            ["Encuentra los PAREEESSS", "ENCONTRASTE TODOS LOS PARESSS\n\nNo importa cuántas vueltas dé el mundo corazoncin, yo siempre te volvería a elegir a ti entre millones de realidades."],
+            ["Nuestra Máquina del Tiempo!!!", "Pasado, presente y futuro... en cada época en la que miro, la constante más bonita de mi vida sigues siendo tú, Eli. Gracias por caminar conmigo, por apoyarme en tantas cosas, por salvarme literalmente miamor ♡"],
+            ["Eres Calor en Invierno", "Siempre es más rico tenerte cerca de mí en estas fechas mibida hermosa :3. Eres mi abrigo, mi paz y el pensamiento más bonito con el que me duermo cada noche."],
+            ["Palabras que son tú", "¡Encontraste todas!\n\nPeonías, medusas, Rolly, Moshi, junio y tú... todo lo que hace que mi corazón lata bonito cabe en una sola persona: tú, Eli."],
+            ["Nuestro arbolito de deseos", "Cada esfera y esa estrella brillante guardan un deseo que pido para nosotros: salud, risas, abrazos largos y muchos diciembres más tomados de la mano."],
+            ["Nuestra pared de recuerdos ;3", "Cada foto nuestra guarda una risa, una mirada y un pedacito de felicidad que no cambiaría por nada del mundo. Llenemos todo un álbum de recuerdos mibidaaaaa"],
+            ["Piciosa", "Cada vez que suena esta melodía pienso en ti, siempre voy a protegerte amor, siempre. ♡"],
+            ["Nuestro cuarto jsjijs", "Así me imagino nuestro hogar algún día: llenito de luz, recuerdos nuestros, fotos juntos, Rolly, Moshi y todo el amor del mundo."],
+            ["Un jardín que florece para ti", "Así como este jardín se llena de flores, así florece mi corazón cada vez que sonríes amooooooor"],
+            ["Luciérnagas", "Si pudiera atrapar toda la luz que traes a mi vida, brillaría más que mil luciérnagas juntas en la noche más estrellada. Teamo infinitamente ♡"],
+            ["Rimas para ti", "¡Todas correctas!\n\nNo hace falta ser poeta para escribir bonito cuando la inspiración tiene tus ojitos risueños y tu sonrisa."],
+            ["Frasco de 12 motivos ", "Aquí solo cabían 12 motivos, pero si tuviera que escribirlos todos, no me alcanzarían ni todos los frascos del universo. Teamo con toda mi alma."],
+            ["Carta bajo llave ", "¡Abriste el candado!\n\n14 de junio de 2025: el día en que empezó la etapa más bonita de mi vida. Gracias por ser mi todo, mi mejor amiga y mi amor verdadero. Nunca voy a soltar tu mano, Eli. ♡"],
+            ["Mañana...", "Mañana llega la última casilla. Preparé este calendario con mucho cariño, pensando en ti."],
+            ["La sorpresa de Navidad ", "Eli, esta casilla es para nuestra sorpresa especial. Aquí escribe tu carta final, revela un plan o cuéntale qué regalo la espera. ¡Feliz Navidad! ♡"]
+        ];
+
+        const calendar = document.getElementById("calendar"), overlay = document.getElementById("overlay");
+        const today = 19;
+        for (let d = 1; d <= 24; d++) {
+            const b = document.createElement("button");
+            b.className = "day" + (d === 24 ? " special" : "");
+            b.innerHTML = `<span class="num">${String(d).padStart(2, "0")}</span><span class="label">${d === 24 ? "Christmas surprise" : "Una sorpresa"}</span><span class="ornament">${d <= today ? "♡" : "✦"}</span>`;
+            b.disabled = d > today;
+            b.addEventListener("click", () => {
+                if (d > today) return;
+                showGift(d);
+            });
+            calendar.appendChild(b);
+        }
+
+        let selectedDay = 1;
+        function showGift(day) {
+            selectedDay = day;
+            document.getElementById("letter-date").textContent = `Diciembre · día ${day}`;
+            document.getElementById("gift-stage").classList.remove("hidden");
+            document.getElementById("letter-content").classList.add("hidden");
+            document.getElementById("gift-wrap").classList.remove("opened");
+            overlay.classList.add("show");
+        }
+
+        /* ================= DÍA 4: Crucigrama ================= */
+        const cwWords = [
+            { num: 1, dir: "V", row: 0, col: 0, answer: "ELAINE", clue: "1. Vertical · Un eco del futuro: el nombre que ya elegimos antes de que siquiera exista quien lo lleve." },
+            { num: 2, dir: "V", row: 0, col: 11, answer: "MOSHI", clue: "2. Vertical · Camina sigiloso por la casa, a veces tiene pulgitas, es hermosoooo, ronronea y también es dueño de tu cariño." },
+            { num: 3, dir: "V", row: 1, col: 5, answer: "PAYDELIMON", clue: "3. Vertical · Dulce por fuera, ácido por dentro y base crujiente: mi debilidad favorita en un plato (sin espacios)." },
+            { num: 4, dir: "H", row: 1, col: 7, answer: "MARZO", clue: "4. Horizontal · El calendario apenas empieza a dejar el invierno cuando celebra el día en que naciste." },
+            { num: 5, dir: "V", row: 1, col: 7, answer: "MEDUSAS", clue: "5. Vertical · Bailan sin huesos en lo profundo del mar, parecen campanas de cristal y te fascinan." },
+            { num: 6, dir: "H", row: 2, col: 0, answer: "ABRAZAME", clue: "6. Horizontal · Una sola palabra hecha canción que pide refugio entre dos brazos y suena a Siddhartha." },
+            { num: 7, dir: "V", row: 2, col: 2, answer: "ROLLY", clue: "7. Vertical · Mueve la cola cuando llegas, es demasiado guapoooo jsjsj, te acompaña siempre y tiene su propio lugar en tu corazón." },
+            { num: 8, dir: "V", row: 3, col: 14, answer: "THEWEEKND", clue: "8. Vertical · Su voz vive entre luces de neón rojas y las madrugadas...; cada que suena, sabes que es mi favorito (sin espacios)." },
+            { num: 9, dir: "V", row: 7, col: 12, answer: "JUNIO", clue: "9. Vertical · Mitad exacta del año; treinta días que cambiaron nuestra historia para siempre." },
+            { num: 10, dir: "H", row: 10, col: 3, answer: "CONSTELACIONES", clue: "10. Horizontal · Puntos de luz que, si sabes unirlos en la oscuridad, dibujan historias en el cielo." }
+        ];
+        const CW_ROWS = 12, CW_COLS = 17;
+        let activeCwDir = "H";
+
+        function buildCrosswordGrid() {
+            const grid = document.getElementById("cw-grid");
+            const cluesList = document.getElementById("cw-clues");
+            if (!grid || !cluesList) return;
+            const map = Array.from({ length: CW_ROWS }, () => Array.from({ length: CW_COLS }, () => null));
+            for (const w of cwWords) {
+                for (let i = 0; i < w.answer.length; i++) {
+                    const r = w.dir === "V" ? w.row + i : w.row;
+                    const c = w.dir === "H" ? w.col + i : w.col;
+                    if (!map[r][c]) {
+                        map[r][c] = { letter: w.answer[i], nums: i === 0 ? [w.num] : [], dirs: new Set([w.dir]) };
+                    } else {
+                        if (i === 0 && !map[r][c].nums.includes(w.num)) map[r][c].nums.push(w.num);
+                        map[r][c].dirs.add(w.dir);
+                    }
+                }
+            }
+            grid.innerHTML = "";
+            const cellInputs = {};
+            for (let r = 0; r < CW_ROWS; r++) {
+                for (let c = 0; c < CW_COLS; c++) {
+                    const cellData = map[r][c];
+                    const cell = document.createElement("div");
+                    cell.className = "cw-cell";
+                    if (!cellData) { cell.classList.add("empty"); grid.appendChild(cell); continue; }
+                    if (cellData.nums.length) {
+                        const badge = document.createElement("span");
+                        badge.className = "cw-num";
+                        badge.textContent = cellData.nums.join("/");
+                        cell.appendChild(badge);
+                    }
+                    const input = document.createElement("input");
+                    input.type = "text"; input.maxLength = 1;
+                    input.dataset.answer = cellData.letter;
+                    input.autocomplete = "off";
+                    input.addEventListener("focus", () => { if (cellData.dirs.size === 1) activeCwDir = Array.from(cellData.dirs)[0]; });
+                    input.addEventListener("click", () => { if (cellData.dirs.size > 1) activeCwDir = activeCwDir === "H" ? "V" : "H"; });
+                    input.addEventListener("input", () => {
+                        input.value = input.value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-ZñÑ]/g, "").toUpperCase().slice(0, 1);
+                        cell.classList.remove("correct", "wrong");
+                        if (input.value) {
+                            const nextInput = cellInputs[`${activeCwDir === "V" ? r + 1 : r},${activeCwDir === "H" ? c + 1 : c}`];
+                            if (nextInput) nextInput.focus();
+                        }
+                    });
+                    input.addEventListener("keydown", (e) => {
+                        if (e.key === "Backspace" && !input.value) {
+                            const prevInput = cellInputs[`${activeCwDir === "V" ? r - 1 : r},${activeCwDir === "H" ? c - 1 : c}`];
+                            if (prevInput) prevInput.focus();
+                        }
+                    });
+                    cell.appendChild(input); grid.appendChild(cell); cellInputs[`${r},${c}`] = input;
+                }
+            }
+            cluesList.innerHTML = cwWords.map(w => `<li>${w.clue}</li>`).join("");
+            document.getElementById("cw-feedback").textContent = "";
+        }
+
+        function checkCrossword() {
+            const inputs = Array.from(document.querySelectorAll("#cw-grid input"));
+            const feedback = document.getElementById("cw-feedback");
+            let allCorrect = true;
+            for (const input of inputs) {
+                const cell = input.parentElement;
+                cell.classList.remove("correct", "wrong");
+                if (input.value.toUpperCase() === input.dataset.answer.toUpperCase()) cell.classList.add("correct");
+                else { cell.classList.add("wrong"); allCorrect = false; }
+            }
+            if (allCorrect) {
+                feedback.textContent = "¡Lo lograsteeeeeeeee ♡";
+                setTimeout(() => {
+                    document.getElementById("crossword-box").classList.add("hidden");
+                    document.getElementById("letter-message").style.display = "";
+                }, 550);
+            } else {
+                feedback.textContent = "Aún quedan algunas letras por corregir (marcadas en rosita). ¡Tú puedes, hermosa! ♡";
+            }
+        }
+        document.getElementById("cw-check").addEventListener("click", checkCrossword);
+        document.getElementById("cw-clear").addEventListener("click", buildCrosswordGrid);
+
+        /* ================= DÍA 5: Dibujo ================= */
+        const MY_DAY5_DRAWING_BASE64 = "";
+        const MY_DAY5_DRAWING_CAPTION = "Y así me quedó a mí jsksksjksj";
+        const drawPrompts = [
+            "Reto del día 5: Dibuja una medusa o un tulipán corazoncin!!!",
+            "Reto del día 5: Dibuja algo que represente cómo te sientes el día de hoyyy",
+            "Reto del día 5: Haz un mini-dibujo de nosotros o de algo que nos gusteeee!!! jiji.",
+            "Reto del día 5: Dibuja una estrellita, una luna o un gatito :3"
+        ];
+        let currentDrawPromptIdx = 0, drawColor = "#79384c", isEraser = false, isDrawing = false, hasDrawnSomething = false, lastDrawPt = null;
+
+        function initDrawCanvas() {
+            const canvas = document.getElementById("draw-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#fffdf9"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            hasDrawnSomething = false; isEraser = false; isDrawing = false; lastDrawPt = null;
+            document.getElementById("draw-eraser").classList.remove("active");
+            document.getElementById("draw-feedback").textContent = "";
+            document.getElementById("draw-prompt").textContent = drawPrompts[currentDrawPromptIdx];
+            const myBox = document.getElementById("my-funny-drawing");
+            if (myBox) myBox.classList.add("hidden");
+        }
+
+        function getCanvasCoords(canvas, clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            return { x: (clientX - rect.left) * (canvas.width / rect.width), y: (clientY - rect.top) * (canvas.height / rect.height) };
+        }
+
+        function setupDrawEvents() {
+            const canvas = document.getElementById("draw-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            canvas.addEventListener("pointerdown", (e) => {
+                e.preventDefault(); canvas.setPointerCapture(e.pointerId);
+                isDrawing = true; hasDrawnSomething = true;
+                lastDrawPt = getCanvasCoords(canvas, e.clientX, e.clientY);
+                ctx.beginPath(); ctx.arc(lastDrawPt.x, lastDrawPt.y, (isEraser ? 10 : 2.2), 0, Math.PI * 2);
+                ctx.fillStyle = isEraser ? "#fffdf9" : drawColor; ctx.fill();
+            });
+            canvas.addEventListener("pointermove", (e) => {
+                if (!isDrawing || !lastDrawPt) return;
+                const pt = getCanvasCoords(canvas, e.clientX, e.clientY);
+                ctx.beginPath(); ctx.moveTo(lastDrawPt.x, lastDrawPt.y); ctx.lineTo(pt.x, pt.y);
+                ctx.strokeStyle = isEraser ? "#fffdf9" : drawColor; ctx.lineWidth = isEraser ? 20 : 4.2;
+                ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke();
+                lastDrawPt = pt;
+            });
+            const stopStroke = () => { isDrawing = false; lastDrawPt = null; };
+            canvas.addEventListener("pointerup", stopStroke);
+            canvas.addEventListener("pointercancel", stopStroke);
+            document.querySelectorAll(".draw-color").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".draw-color").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active"); drawColor = btn.dataset.color; isEraser = false;
+                    document.getElementById("draw-eraser").classList.remove("active");
+                });
+            });
+            document.getElementById("draw-eraser").addEventListener("click", () => {
+                isEraser = !isEraser; document.getElementById("draw-eraser").classList.toggle("active", isEraser);
+            });
+            document.getElementById("draw-clear").addEventListener("click", initDrawCanvas);
+            document.getElementById("draw-new-prompt").addEventListener("click", () => {
+                currentDrawPromptIdx = (currentDrawPromptIdx + 1) % drawPrompts.length;
+                document.getElementById("draw-prompt").textContent = drawPrompts[currentDrawPromptIdx];
+            });
+            document.getElementById("draw-save").addEventListener("click", () => {
+                const link = document.createElement("a"); link.download = "dibujo-dia-5-eli.png";
+                link.href = canvas.toDataURL("image/png"); link.click();
+                document.getElementById("draw-feedback").textContent = "Dibujo guardado como imagen jij (eso sonó muy canva de mi parte)";
+            });
+            document.getElementById("draw-done").addEventListener("click", () => {
+                if (!hasDrawnSomething) { document.getElementById("draw-feedback").textContent = "DIBUJA ALGO MUJER >:c"; return; }
+                const myBox = document.getElementById("my-funny-drawing"), myImg = document.getElementById("my-drawing-img"), myCaption = document.getElementById("my-drawing-caption");
+                if (MY_DAY5_DRAWING_BASE64 && myBox && myImg) { myImg.src = MY_DAY5_DRAWING_BASE64; if (myCaption) myCaption.textContent = MY_DAY5_DRAWING_CAPTION; myBox.classList.remove("hidden"); }
+                document.getElementById("letter-message").style.display = "";
+                document.getElementById("draw-feedback").textContent = "JAJJAJAJJA Así es como le hice yo ";
+            });
+        }
+        setupDrawEvents();
+
+        /* ================= DÍA 3: Atrapa corazones ================= */
+        const HEART_DURATION = 30, TARGET_HEARTS = 10;
+        let heartTimeLeft = HEART_DURATION, heartTimerInterval = null, heartScore = 0, heartSpawner = null;
+
+        function updateHeartTimerDisplay() {
+            const timerEl = document.getElementById("heart-timer");
+            if (!timerEl) return;
+            timerEl.textContent = String(heartTimeLeft);
+            timerEl.classList.toggle("urgent", heartTimeLeft <= 5);
+        }
+        function stopHeartGame() { clearInterval(heartSpawner); heartSpawner = null; }
+        function resetHeartGameUI() {
+            stopHeartGame(); heartScore = 0;
+            const scoreEl = document.getElementById("heart-score"), arena = document.getElementById("heart-arena");
+            if (scoreEl) scoreEl.textContent = "0";
+            if (arena) arena.innerHTML = "";
+        }
+        function startHeartTimer() {
+            clearInterval(heartTimerInterval); heartTimeLeft = HEART_DURATION; updateHeartTimerDisplay();
+            heartTimerInterval = setInterval(() => {
+                heartTimeLeft -= 1; updateHeartTimerDisplay();
+                if (heartTimeLeft <= 0) {
+                    clearInterval(heartTimerInterval); heartTimerInterval = null; stopHeartGame();
+                    const tip = document.querySelector(".heart-tip");
+                    if (tip) {
+                        tip.innerHTML = '¡Se acabó el tiempo! <button type="button" id="heart-retry-btn" class="cw-btn" style="margin-left:6px;padding:5px 12px;">Intentar de nuevo</button>';
+                        const retryBtn = document.getElementById("heart-retry-btn");
+                        if (retryBtn) retryBtn.addEventListener("click", startHeartGame);
+                    }
+                }
+            }, 1000);
+        }
+        function spawnHeart() {
+            const arena = document.getElementById("heart-arena");
+            if (!arena || heartScore >= TARGET_HEARTS) return;
+            const btn = document.createElement("button");
+            btn.type = "button"; btn.className = "floating-heart";
+            const icons = ["♡", "♥", "✿"];
+            btn.textContent = icons[Math.floor(Math.random() * icons.length)];
+            let currentX = 14 + Math.random() * 72, y = 108;
+            const speed = 0.45 + Math.random() * 0.45, drift = (Math.random() - 0.5) * 0.25;
+            btn.style.left = `${currentX}%`; btn.style.top = `${y}%`;
+            btn.addEventListener("click", () => {
+                if (heartScore >= TARGET_HEARTS) return;
+                heartScore += 1; document.getElementById("heart-score").textContent = String(heartScore);
+                btn.classList.add("popped"); setTimeout(() => btn.remove(), 180);
+                if (heartScore >= TARGET_HEARTS) {
+                    stopHeartGame(); clearInterval(heartTimerInterval);
+                    document.getElementById("heart-game").classList.add("hidden");
+                    document.getElementById("letter-message").style.display = "";
+                }
+            });
+            arena.appendChild(btn);
+            const moveTick = setInterval(() => {
+                if (!btn.isConnected || heartScore >= TARGET_HEARTS) { clearInterval(moveTick); return; }
+                y -= speed; currentX = Math.max(10, Math.min(90, currentX + drift));
+                btn.style.top = `${y}%`; btn.style.left = `${currentX}%`;
+                if (y < -12) { clearInterval(moveTick); btn.remove(); }
+            }, 20);
+        }
+        function startHeartGame() {
+            clearInterval(heartTimerInterval); heartTimerInterval = null; resetHeartGameUI(); startHeartTimer();
+            spawnHeart(); spawnHeart(); heartSpawner = setInterval(spawnHeart, 680);
+        }
+
+        /* ================= DÍA 6: Noche estrellada ================= */
+        const SPOTIFY_PLAYLIST_URL = "https://open.spotify.com/playlist/7IcEHZ9yVLo7knyIKBwBNo?si=cGk21Hu9RfaQF36CqJziHg&utm_source=copy-link&sci=spotify%3Acard-config%3A1VwavbMBRoFcTsGxLMLWZK";
+        const day6Verses = [
+            "Si el tiempo insiste en correr y el mundo no deja de girar, yo quisiera detener todos sus relojes para quedarme un poquito más en ese instante en el que te encontré. Porque entre tantas horas, días y vidas posibles, qué bonito que me haya tocado coincidir contigo",
+            "No puedo prometerte que todos los días serán sencillos, pero sí que nunca tendrás que preguntarte si tienes un lugar al que volver. Quiero ser ese lugar donde puedas descansar del mundo, donde tus días difíciles también sean bienvenidos y donde siempre encuentres un poquito de amor",
+            "Hay conexiones que no necesitan explicaciones, porque simplemente se sienten. Y contigo descubrí que dos personas pueden encontrarse de una manera tan inexplicable que hasta el silencio parece tener algo que decir. Me encanta esa forma tan nuestra de coincidir",
+            "No sé qué combinación de casualidades tuvo que suceder para que termináramos encontrándonos, pero hay algo en ti que parece entender perfectamente algo dentro de mí. Si existe una fórmula para explicar lo que siento, prefiero no descubrirla; me gusta que seas mi misterio favorito",
+            "A veces quisiera convertirme en todas esas pequeñas cosas que te acompañan: la canción que escuchas cuando estás feliz, el pensamiento bonito que aparece de repente o la calma que encuentras después de un día largo. No para estar en todas partes, sino para recordarte que eres profundamente amada",
+            "Si esta noche pudiera guardar algo para siempre, no serían las estrellas ni la luna, sería este instante contigo. Porque hay noches que se vuelven inolvidables sin hacer demasiado ruido, simplemente porque la persona que quieres está ahí, convirtiendo lo cotidiano en algo extraordinario",
+            "Hay momentos contigo que parecen existir fuera del tiempo, como si el universo bajara el volumen para dejarnos sentir. Y si pudiera elegir un lugar donde perderme por un instante, elegiría ese pequeño mundo que construimos cuando estamos juntos",
+            "Entre tantas personas, tantas historias y tantos caminos que pudieron cruzarse, terminaste siendo tú. Y qué suerte la mía, porque no necesito imaginar cómo sería encontrar a la persona correcta cuando tengo la oportunidad de descubrirlo contigo, poquito a poquito, todos los días",
+            "Si algún día me preguntaran cómo se siente amar de verdad, no buscaría una definición complicada. Pensaría en ti, en tu manera de existir, en las pequeñas cosas que haces sin darte cuenta y en cómo, incluso después de un día cualquiera, sigues siendo mi pensamiento favorito",
+            "Si alguna vez la vida nos lleva por caminos desconocidos, quisiera que supieras que haberte encontrado ya es una de las partes más bonitas de mi historia. Hay personas que pasan por nuestra vida y personas que dejan algo de ellas para siempre. Tú eres de esas que quisiera llevar conmigo en cada capítulo"
+        ];
+        const starCoords = [{ x: 14, y: 74 }, { x: 24, y: 52 }, { x: 18, y: 28 }, { x: 36, y: 20 }, { x: 50, y: 38 }, { x: 44, y: 66 }, { x: 64, y: 68 }, { x: 72, y: 44 }, { x: 66, y: 22 }, { x: 86, y: 34 }];
+        let day6Index = -1, day6Initialized = false, day6VerseTimeout = null, day6SpotifyTimeout = null;
+
+        function clearDay6Timers() { clearTimeout(day6VerseTimeout); clearTimeout(day6SpotifyTimeout); day6VerseTimeout = null; day6SpotifyTimeout = null; }
+        function setDay6NightMode(active) {
+            const letter = document.querySelector("#overlay .letter");
+            document.body.classList.toggle("day6-night", active);
+            overlay.classList.toggle("day6-night-overlay", active);
+            if (letter) letter.classList.toggle("day6-letter", active);
+        }
+        function buildDay6Scene() {
+            clearDay6Timers();
+            const bgContainer = document.getElementById("bg-stars"), nodesContainer = document.getElementById("star-nodes"), pathEl = document.getElementById("star-path"), spotifyLink = document.getElementById("spotify-link");
+            if (!bgContainer || !nodesContainer || !pathEl) return;
+            if (spotifyLink) { spotifyLink.href = SPOTIFY_PLAYLIST_URL; spotifyLink.classList.add("hidden"); }
+            if (!day6Initialized) {
+                bgContainer.innerHTML = "";
+                for (let i = 0; i < 42; i++) {
+                    const dot = document.createElement("span"); dot.className = "bg-twinkle";
+                    const size = (Math.random() * 2 + 1.2).toFixed(1);
+                    dot.style.width = `${size}px`; dot.style.height = `${size}px`;
+                    dot.style.left = `${(Math.random() * 98 + 1).toFixed(1)}%`; dot.style.top = `${(Math.random() * 92 + 2).toFixed(1)}%`;
+                    dot.style.setProperty("--dur", `${(2.2 + Math.random() * 3.2).toFixed(1)}s`); dot.style.setProperty("--delay", `${(Math.random() * 3).toFixed(1)}s`);
+                    bgContainer.appendChild(dot);
+                }
+                pathEl.setAttribute("d", starCoords.map((pt, idx) => `${idx === 0 ? "M" : "L"} ${pt.x} ${pt.y}`).join(" "));
+                nodesContainer.innerHTML = "";
+                starCoords.forEach((pt, idx) => {
+                    const st = document.createElement("div"); st.className = "star-node"; st.dataset.idx = String(idx);
+                    st.style.left = `${pt.x}%`; st.style.top = `${pt.y}%`; st.textContent = idx === starCoords.length - 1 ? "✦" : "★";
+                    nodesContainer.appendChild(st);
+                });
+                day6Initialized = true;
+            }
+            day6Index = -1;
+            const ship = document.getElementById("spaceship"), caption = document.getElementById("verse-caption"), hint = document.getElementById("tap-hint");
+            document.querySelectorAll("#star-nodes .star-node").forEach(n => n.classList.remove("visited", "active"));
+            if (ship) { ship.style.setProperty("--ship-angle", "25deg"); ship.style.left = "6%"; ship.style.top = "84%"; }
+            if (caption) { caption.classList.remove("show"); caption.textContent = ""; }
+            if (hint) { hint.classList.remove("hidden"); hint.textContent = "Toca para que avance la nave"; }
+            advanceDay6Star();
+        }
+        function advanceDay6Star() {
+            if (day6Index >= starCoords.length - 1) return;
+            clearDay6Timers();
+            const prevPt = day6Index >= 0 ? starCoords[day6Index] : { x: 6, y: 84 };
+            day6Index += 1;
+            const nextPt = starCoords[day6Index];
+            const ship = document.getElementById("spaceship"), caption = document.getElementById("verse-caption"), hint = document.getElementById("tap-hint"), spotifyLink = document.getElementById("spotify-link");
+            if (ship) {
+                const angleDeg = (Math.atan2(nextPt.y - prevPt.y, nextPt.x - prevPt.x) * 180) / Math.PI + 90;
+                ship.style.setProperty("--ship-angle", `${angleDeg.toFixed(1)}deg`);
+                ship.style.left = `${nextPt.x}%`; ship.style.top = `${nextPt.y}%`;
+            }
+            document.querySelectorAll("#star-nodes .star-node").forEach((node, idx) => {
+                node.classList.toggle("active", idx === day6Index); node.classList.toggle("visited", idx <= day6Index);
+            });
+            if (caption) {
+                caption.classList.remove("show");
+                day6VerseTimeout = setTimeout(() => { caption.textContent = day6Verses[day6Index] || ""; caption.classList.add("show"); }, 160);
+            }
+            if (day6Index === starCoords.length - 1) {
+                if (hint) hint.classList.add("hidden");
+                if (spotifyLink) day6SpotifyTimeout = setTimeout(() => spotifyLink.classList.remove("hidden"), 450);
+            } else if (hint) {
+                hint.classList.remove("hidden"); hint.textContent = "Toca para ir a la siguiente estrella";
+            }
+        }
+        const spaceSceneEl = document.getElementById("space-scene");
+        if (spaceSceneEl) {
+            spaceSceneEl.addEventListener("click", (e) => { if (!e.target.closest("#spotify-link")) advanceDay6Star(); });
+            spaceSceneEl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); advanceDay6Star(); } });
+        }
+
+        /* ================= DÍA 7: Ordena el verso ================= */
+        const d7CorrectWords = ["Desde", "que", "llegaste", "a", "mi", "vida,", "hasta", "los", "días", "grises", "tienen", "tu", "sonrisa."];
+        let d7Placed = [], d7Pool = [];
+
+        function initDay7() {
+            d7Placed = [];
+            d7Pool = d7CorrectWords.map((w, i) => ({ id: i, text: w })).sort(() => Math.random() - 0.5);
+            document.getElementById("d7-feedback").textContent = "";
+            renderDay7();
+        }
+        function renderDay7() {
+            const target = document.getElementById("d7-target"), pool = document.getElementById("d7-pool");
+            target.innerHTML = ""; pool.innerHTML = "";
+            if (!d7Placed.length) {
+                const ph = document.createElement("span");
+                ph.style.cssText = "font:italic 13px Georgia,serif;color:#b28791;align-self:center;";
+                ph.textContent = "Toca las palabras de abajo para formar el verso aquí...";
+                target.appendChild(ph);
+            }
+            d7Placed.forEach((item, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button"; btn.className = "word-chip placed"; btn.textContent = item.text;
+                btn.addEventListener("click", () => {
+                    d7Placed.splice(idx, 1); d7Pool.push(item); renderDay7();
+                });
+                target.appendChild(btn);
+            });
+            d7Pool.forEach((item, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button"; btn.className = "word-chip"; btn.textContent = item.text;
+                btn.addEventListener("click", () => {
+                    d7Pool.splice(idx, 1); d7Placed.push(item); renderDay7();
+                });
+                pool.appendChild(btn);
+            });
+        }
+        document.getElementById("d7-check").addEventListener("click", () => {
+            const fb = document.getElementById("d7-feedback");
+            if (d7Placed.length < d7CorrectWords.length) { fb.textContent = "Aún te faltan palabritas por colocar, corazoncito ♡"; return; }
+            const formed = d7Placed.map(x => x.text).join(" ");
+            if (formed === d7CorrectWords.join(" ")) {
+                fb.textContent = "¡Perfecto, amor! Desbloqueando el mensaje... ";
+                setTimeout(() => {
+                    document.getElementById("day7-box").classList.add("hidden");
+                    document.getElementById("letter-message").style.display = "";
+                }, 650);
+            } else {
+                fb.textContent = "Casi, casi... revisa el orden de algunas palabritas (toca una arriba para devolverla) :3";
+            }
+        });
+        document.getElementById("d7-reset").addEventListener("click", initDay7);
+
+        /* ================= DÍA 8: Rompecabezas deslizante ================= */
+        const d8Labels = [
+            { n: 1, ico: "🎬", txt: "Cine" },
+            { n: 2, ico: "🌷", txt: "Tulipanes" },
+            { n: 3, ico: "🐾", txt: "Rolly" },
+            { n: 4, ico: "🐱", txt: "Moshi" },
+            { n: 5, ico: "🐶", txt: "Snoopy" },
+            { n: 6, ico: "🍫", txt: "Chocolate" },
+            { n: 7, ico: "✨", txt: "Estrellas" },
+            { n: 8, ico: "♡", txt: "Tú y yo" }
+        ];
+        let d8Board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+
+        function initDay8() {
+            d8Board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+            let emptyIdx = 8, lastMove = -1;
+            for (let step = 0; step < 36; step++) {
+                const neighbors = getSlidingNeighbors(emptyIdx).filter(n => n !== lastMove);
+                const pick = neighbors[Math.floor(Math.random() * neighbors.length)];
+                [d8Board[emptyIdx], d8Board[pick]] = [d8Board[pick], d8Board[emptyIdx]];
+                lastMove = emptyIdx; emptyIdx = pick;
+            }
+            document.getElementById("d8-feedback").textContent = "";
+            renderDay8();
+        }
+        function getSlidingNeighbors(idx) {
+            const r = Math.floor(idx / 3), c = idx % 3, res = [];
+            if (r > 0) res.push(idx - 3);
+            if (r < 2) res.push(idx + 3);
+            if (c > 0) res.push(idx - 1);
+            if (c < 2) res.push(idx + 1);
+            return res;
+        }
+        function renderDay8() {
+            const grid = document.getElementById("d8-grid");
+            grid.innerHTML = "";
+            d8Board.forEach((val, idx) => {
+                if (val === 0) {
+                    const empty = document.createElement("div"); empty.className = "tile-empty";
+                    grid.appendChild(empty);
+                } else {
+                    const item = d8Labels[val - 1];
+                    const btn = document.createElement("button");
+                    btn.type = "button"; btn.className = "tile-btn";
+                    btn.innerHTML = `<span class="t-num">${item.n}</span><span class="t-ico">${item.ico}</span><span class="t-txt">${item.txt}</span>`;
+                    btn.addEventListener("click", () => {
+                        const emptyIdx = d8Board.indexOf(0);
+                        if (getSlidingNeighbors(idx).includes(emptyIdx)) {
+                            [d8Board[emptyIdx], d8Board[idx]] = [d8Board[idx], d8Board[emptyIdx]];
+                            renderDay8();
+                            if (d8Board.slice(0, 8).every((v, i) => v === i + 1)) {
+                                document.getElementById("d8-feedback").textContent = "¡Lo armaste súper rápido, hermosa! ♡";
+                                setTimeout(() => {
+                                    document.getElementById("day8-box").classList.add("hidden");
+                                    document.getElementById("letter-message").style.display = "";
+                                }, 650);
+                            }
+                        }
+                    });
+                    grid.appendChild(btn);
+                }
+            });
+        }
+        document.getElementById("d8-shuffle").addEventListener("click", initDay8);
+
+        /* ================= DÍA 9: Rompecabezas 20 piezas (5x4) de foto ================= */
+        // Foto ilustrada por defecto de pareja (puedes subir cualquier foto real nuestra con el botón)
+        function createDefaultCoupleDataUrl() {
+            const c = document.createElement("canvas");
+            c.width = 500; c.height = 400;
+            const ctx = c.getContext("2d");
+            const bg = ctx.createLinearGradient(0, 0, 500, 400);
+            bg.addColorStop(0, "#1d2747"); bg.addColorStop(0.55, "#6b3c58"); bg.addColorStop(1, "#e2959e");
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, 500, 400);
+
+            // Estrellitas y luna
+            ctx.fillStyle = "#fff4c2";
+            ctx.beginPath(); ctx.arc(415, 72, 28, 0, Math.PI * 2); ctx.fill();
+            for (let i = 0; i < 36; i++) {
+                ctx.fillStyle = "rgba(255,255,255,0.75)";
+                ctx.beginPath();
+                ctx.arc((i * 73) % 490 + 5, (i * 41) % 210 + 10, (i % 2) + 1.2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Silueta romántica de nosotros mirando las estrellas
+            ctx.fillStyle = "#2b1925";
+            ctx.beginPath(); ctx.ellipse(250, 390, 290, 95, 0, 0, Math.PI * 2); ctx.fill();
+
+            // Él
+            ctx.fillStyle = "#231722";
+            ctx.beginPath(); ctx.arc(215, 225, 26, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(184, 254, 62, 110, 26); ctx.fill();
+
+            // Ella (Eli, pelo largo oscuro)
+            ctx.fillStyle = "#191119";
+            ctx.beginPath(); ctx.arc(278, 232, 25, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(252, 232, 54, 86, 22); ctx.fill();
+            ctx.fillStyle = "#3a1d2c";
+            ctx.beginPath(); ctx.roundRect(250, 260, 58, 105, 24); ctx.fill();
+
+            // Corazón flotando entre ambos
+            ctx.fillStyle = "#ffcad4";
+            ctx.font = "34px Georgia, serif"; ctx.textAlign = "center";
+            ctx.fillText("♡", 248, 175);
+            ctx.fillStyle = "#fff8f0";
+            ctx.font = "italic 20px Georgia, serif";
+            ctx.fillText("Tú y yo · Siempre", 250, 368);
+            return c.toDataURL("image/png");
+        }
+
+        let d9PhotoUrl = createDefaultCoupleDataUrl();
+        let d9Slots = Array(20).fill(null); // índice de pieza colocada en cada casilla (0..19)
+        let d9TrayPieces = []; // índices de piezas disponibles en la bandeja
+        let d9SelectedPiece = null;
+
+        function initDay9() {
+            d9Slots = Array(20).fill(null);
+            d9TrayPieces = Array.from({ length: 20 }, (_, i) => i).sort(() => Math.random() - 0.5);
+            d9SelectedPiece = null;
+            document.getElementById("d9-feedback").textContent = "Sube una foto nuestra o arma esta ilustración tocando una pieza y luego su lugar ♡";
+            renderDay9();
+        }
+
+        function applyPieceBackground(el, pieceIdx) {
+            const col = pieceIdx % 5;
+            const row = Math.floor(pieceIdx / 5);
+            el.style.backgroundImage = `url("${d9PhotoUrl}")`;
+            el.style.backgroundSize = "500% 400%";
+            el.style.backgroundPosition = `${(col * 100) / 4}% ${(row * 100) / 3}%`;
+        }
+
+        function renderDay9() {
+            const board = document.getElementById("d9-board");
+            const tray = document.getElementById("d9-tray");
+            board.innerHTML = "";
+            tray.innerHTML = "";
+
+            for (let slotIdx = 0; slotIdx < 20; slotIdx++) {
+                const slot = document.createElement("div");
+                slot.className = "p20-slot";
+                const placedPiece = d9Slots[slotIdx];
+
+                if (placedPiece !== null) {
+                    slot.classList.add("filled");
+                    if (placedPiece === slotIdx) slot.classList.add("locked");
+                    const fill = document.createElement("div");
+                    fill.className = "p20-piece-fill";
+                    applyPieceBackground(fill, placedPiece);
+                    slot.appendChild(fill);
+                } else {
+                    const num = document.createElement("span");
+                    num.className = "p20-slot-num";
+                    num.textContent = String(slotIdx + 1);
+                    slot.appendChild(num);
+                }
+
+                slot.addEventListener("click", () => {
+                    // Si la pieza ya está en su lugar correcto, queda fija
+                    if (d9Slots[slotIdx] === slotIdx) return;
+
+                    if (d9SelectedPiece !== null) {
+                        // Si había otra pieza incorrecta en este slot, devolverla a la bandeja
+                        if (d9Slots[slotIdx] !== null) {
+                            d9TrayPieces.push(d9Slots[slotIdx]);
+                        }
+                        d9Slots[slotIdx] = d9SelectedPiece;
+                        d9TrayPieces = d9TrayPieces.filter(p => p !== d9SelectedPiece);
+                        const placedNow = d9SelectedPiece;
+                        d9SelectedPiece = null;
+                        renderDay9();
+
+                        if (placedNow === slotIdx) {
+                            document.getElementById("d9-feedback").textContent = "¡Pieza en su lugar exactoooo!";
+                        } else {
+                            document.getElementById("d9-feedback").textContent = "Mmm esa pieza va en otro lugar... tócala para quitarla o pon otra encima :3";
+                        }
+
+                        if (d9Slots.every((val, idx) => val === idx)) {
+                            document.getElementById("d9-feedback").textContent = "¡Armaste nuestra foto completa, hermosa! ♡";
+                            document.getElementById("letter-message").style.display = "";
+                        }
+                    } else if (d9Slots[slotIdx] !== null) {
+                        // Quitar pieza equivocada para devolverla a la bandeja
+                        d9TrayPieces.push(d9Slots[slotIdx]);
+                        d9Slots[slotIdx] = null;
+                        renderDay9();
+                    }
+                });
+
+                board.appendChild(slot);
+            }
+
+            d9TrayPieces.forEach(pieceIdx => {
+                const piece = document.createElement("button");
+                piece.type = "button";
+                piece.className = "p20-piece" + (d9SelectedPiece === pieceIdx ? " selected" : "");
+                applyPieceBackground(piece, pieceIdx);
+                piece.addEventListener("click", () => {
+                    d9SelectedPiece = d9SelectedPiece === pieceIdx ? null : pieceIdx;
+                    renderDay9();
+                });
+                tray.appendChild(piece);
+            });
+        }
+
+        document.getElementById("d9-photo-input").addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                d9PhotoUrl = ev.target.result;
+                initDay9();
+                document.getElementById("d9-feedback").textContent = "¡Foto cargada! Ahora busca dónde va cada una de las 20 piezas ♡";
+            };
+            reader.readAsDataURL(file);
+        });
+        document.getElementById("d9-shuffle").addEventListener("click", initDay9);
+
+        /* ================= DÍA 10: Memorama de símbolos ================= */
+        const d10Symbols = ["🌷", "🐶", "🐱", "🍫", "🌙", "♡"];
+        let d10Flipped = [], d10Matched = 0, d10Lock = false;
+
+        function initDay10() {
+            d10Flipped = []; d10Matched = 0; d10Lock = false;
+            document.getElementById("d10-feedback").textContent = "";
+            const deck = [...d10Symbols, ...d10Symbols].sort(() => Math.random() - 0.5);
+            const grid = document.getElementById("d10-grid");
+            grid.innerHTML = "";
+            deck.forEach((sym) => {
+                const card = document.createElement("button");
+                card.type = "button"; card.className = "memo-card";
+                card.dataset.sym = sym; card.textContent = "✦";
+                card.addEventListener("click", () => {
+                    if (d10Lock || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+                    card.classList.add("flipped"); card.textContent = sym;
+                    d10Flipped.push(card);
+                    if (d10Flipped.length === 2) {
+                        d10Lock = true;
+                        const [a, b] = d10Flipped;
+                        if (a.dataset.sym === b.dataset.sym) {
+                            a.classList.add("matched"); b.classList.add("matched");
+                            d10Matched += 1; d10Flipped = []; d10Lock = false;
+                            if (d10Matched === d10Symbols.length) {
+                                document.getElementById("d10-feedback").textContent = "¡Memoria perfecta, corazoncito! ♡";
+                                setTimeout(() => {
+                                    document.getElementById("day10-box").classList.add("hidden");
+                                    document.getElementById("letter-message").style.display = "";
+                                }, 650);
+                            }
+                        } else {
+                            setTimeout(() => {
+                                a.classList.remove("flipped"); a.textContent = "✦";
+                                b.classList.remove("flipped"); b.textContent = "✦";
+                                d10Flipped = []; d10Lock = false;
+                            }, 650);
+                        }
+                    }
+                });
+                grid.appendChild(card);
+            });
+        }
+
+        /* ================= DÍA 11: Máquina del tiempo ================= */
+        const d11Moments = [
+            {
+                badge: "PASADO · EL ORIGEN",
+                year: "15 AÑOS → 14 JUN 2025",
+                icon: "",
+                title: "Donde empezó nuestra historia",
+                desc: "Yo, nervioso y ansioso por verte, abrazándote cada que te veía, formando sentimientos que poco a poco cobraron mucha más fuerza, me enamoré perdidamente de tu sonrisa tan cálida y de todas esos días en dónde me alegrabas. Cuando platicábamos el tiempo pasaba volando, solo éramos tu y yo, creando nuestros primeros momentos, y aunque no teníamos ni idea de todo lo que viviríamos, en ese momento yo solo pensaba en lo increíblemente feliz que era contigo amor..."
+            },
+            {
+                badge: "PRESENTE · HOY CONTIGO",
+                year: "DICIEMBRE · NUESTRO HOY",
+                icon: "",
+                title: "Cada risa y cada detalle a tu lado",
+                desc: "Estamos en un punto totalmente diferente, lo que antes eran platicas, charlas, mensajes hasta media noche, cartas... cobró mucho más sentido. A partir de ese 14/06/25 mi vida fuiste tú y solo tú. También en todo este proceso hasta el presente hemos pasado por cosas difíciles, momentos en los que vimos al otro pasar por diersas situaciones y aún así, siempre eligiendonos a pesar de todo y de todos y a pesar de los cambios de horario y sin importar el tiempo. solo acompañándonos siempre de frente. JUNTOS, porque al día de hoy he aprendido solo una cosa, la vida es mucho mens difícil si tú caminas de mi mano"
+            },
+            {
+                badge: "FUTURO · LO QUE NOS ESPERA",
+                year: "TODOS NUESTROS MAÑANAS",
+                icon: "",
+                title: "Una vida entera por construir juntos",
+                desc: "Estamos a punto de concluir otro año, ha sido de los años más caóticos de mi vida si te soy sincero, en él ha habido miedo, incertidumbre, pensamientos en dónde lo unico que no quiero es que tú ya no estés en mi futuro. Por favor, sé que aún nos falta mucho. Perdóname si he bajado el ritmo, perdóname si no te he comprendido, quiero un futuro maravilloso contigo, hagámos, vivamos todo lo que aún nos espera, tengamos una hermosa niña con tus ojos llamada Elaine. viajemos a muchos lugares, quiero hacerlo todo pero si es de tu mano, comamos al mundo de un solo mordisco y sé perfectamente que habrá días muy malos, pero yo te prometo una cosa, NUNCA voy a retrceder, avanzemos juntos como siempre lo hemos hecho... Teamo mil millones y este 2027 será mucho mejor. Te lo prometo."
+            }
+        ];
+        let d11Visited = new Set();
+
+        function initDay11() {
+            d11Visited = new Set([0]);
+            document.getElementById("d11-feedback").textContent = "Nuestro Pasado, Presente y Futuro";
+            renderDay11(0, false);
+        }
+
+        function renderDay11(idx, animate = true) {
+            const m = d11Moments[idx];
+            const screen = document.getElementById("d11-screen");
+            if (animate) {
+                screen.classList.remove("warping");
+                void screen.offsetWidth;
+                screen.classList.add("warping");
+            }
+            document.getElementById("d11-badge").textContent = m.badge;
+            document.getElementById("d11-year").textContent = m.year;
+            document.getElementById("d11-icon").textContent = m.icon;
+            document.getElementById("d11-title").textContent = m.title;
+            document.getElementById("d11-desc").textContent = m.desc;
+
+            document.querySelectorAll(".tm-tab-btn").forEach((btn, i) => {
+                btn.classList.toggle("active", i === idx);
+            });
+
+            d11Visited.add(idx);
+            if (d11Visited.size === 3) {
+                document.getElementById("d11-feedback").textContent = "Te amo Elizabeth :( ♡";
+                document.getElementById("letter-message").style.display = "";
+            }
+        }
+
+        document.querySelectorAll(".tm-tab-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                renderDay11(Number(btn.dataset.era), true);
+            });
+        });
+
+        /* ================= DÍA 12: Poema oculto de invierno ================= */
+        let frostRevealed = false, frostScratching = false;
+
+        function initDay12() {
+            frostRevealed = false; frostScratching = false;
+            const canvas = document.getElementById("frost-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            ctx.globalCompositeOperation = "source-over";
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, "#cfe2f3"); grad.addColorStop(0.5, "#e6f0f8"); grad.addColorStop(1, "#c7dceb");
+            ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#6c8ba3"; ctx.font = "italic 16px Georgia, serif"; ctx.textAlign = "center";
+            ctx.fillText("Raspa la escarcha corazon de melon jiji", canvas.width / 2, canvas.height / 2);
+            document.getElementById("d12-feedback").textContent = "Desliza para limpiar la nieveeee";
+        }
+        (function setupFrost() {
+            const canvas = document.getElementById("frost-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            let strokes = 0;
+            function scratch(e) {
+                if (!frostScratching) return;
+                const pt = getCanvasCoords(canvas, e.clientX, e.clientY);
+                ctx.globalCompositeOperation = "destination-out";
+                ctx.beginPath(); ctx.arc(pt.x, pt.y, 26, 0, Math.PI * 2); ctx.fill();
+                strokes++;
+                if (strokes > 45 && !frostRevealed) {
+                    frostRevealed = true;
+                    document.getElementById("d12-feedback").textContent = "bechitoOOo";
+                    document.getElementById("letter-message").style.display = "";
+                }
+            }
+            canvas.addEventListener("pointerdown", (e) => { e.preventDefault(); canvas.setPointerCapture(e.pointerId); frostScratching = true; scratch(e); });
+            canvas.addEventListener("pointermove", scratch);
+            canvas.addEventListener("pointerup", () => { frostScratching = false; });
+        })();
+
+        /* ================= DÍA 13: Sopa de letras ================= */
+        const wsWords = ["PEONIAS", "MEDUSAS", "ROLLY", "MOSHI", "JUNIO", "ELI"];
+        const wsRows = [
+            "PEONIASMQ",
+            "RBMEDUSAS",
+            "OTZJUNIOW",
+            "LKAELIPXR",
+            "LMOSHIYCV",
+            "YDFGHJKLM",
+            "QAZWSXEDC",
+            "RFVTGBYHN",
+            "UJMIKOLPQ"
+        ];
+        let wsSelected = [], wsFound = new Set();
+
+        function initDay13() {
+            wsSelected = []; wsFound = new Set();
+            document.getElementById("d13-feedback").textContent = "";
+            renderDay13();
+        }
+        function renderDay13() {
+            const tags = document.getElementById("d13-tags"), grid = document.getElementById("d13-grid");
+            tags.innerHTML = wsWords.map(w => `<span class="ws-tag ${wsFound.has(w) ? "done" : ""}">${w}</span>`).join("");
+            grid.innerHTML = "";
+            for (let r = 0; r < 9; r++) {
+                for (let c = 0; c < 9; c++) {
+                    const key = `${r},${c}`;
+                    const cell = document.createElement("button");
+                    cell.type = "button"; cell.className = "ws-cell";
+                    cell.textContent = wsRows[r][c];
+                    if (wsSelected.some(s => s.key === key)) cell.classList.add("selected");
+                    cell.dataset.key = key;
+                    cell.addEventListener("click", () => {
+                        const existingIdx = wsSelected.findIndex(s => s.key === key);
+                        if (existingIdx >= 0) { wsSelected.splice(existingIdx, 1); cell.classList.remove("selected"); return; }
+                        wsSelected.push({ key, r, c, ch: wsRows[r][c], el: cell });
+                        cell.classList.add("selected");
+                        const word = wsSelected.map(s => s.ch).join("");
+                        if (wsWords.includes(word) && !wsFound.has(word)) {
+                            wsFound.add(word);
+                            wsSelected.forEach(s => { s.el.classList.remove("selected"); s.el.classList.add("found"); });
+                            wsSelected = [];
+                            tags.innerHTML = wsWords.map(w => `<span class="ws-tag ${wsFound.has(w) ? "done" : ""}">${w}</span>`).join("");
+                            document.getElementById("d13-feedback").textContent = `¡Encontraste "${word}"! ♡`;
+                            if (wsFound.size === wsWords.length) {
+                                document.getElementById("d13-feedback").textContent = "¡Encontraste todas las palabras, hermosa! ♡";
+                                setTimeout(() => {
+                                    document.getElementById("day13-box").classList.add("hidden");
+                                    document.getElementById("letter-message").style.display = "";
+                                }, 650);
+                            }
+                        }
+                    });
+                    grid.appendChild(cell);
+                }
+            }
+        }
+        document.getElementById("d13-clear").addEventListener("click", () => {
+            wsSelected.forEach(s => s.el.classList.remove("selected"));
+            wsSelected = [];
+        });
+
+        /* ================= DÍA 14: Árbol mágico grande + 10 esferas + estrella + ventana ================= */
+        const treeStarWish = {
+            ico: "★",
+            title: "La Estrella de Nuestro Árbol",
+            msg: "Que esa luz tan bonita que tienes en tus ojos nunca deje de brillar, Eli. Eres la estrella que guía mis días y mi mayor deseo cumplido. "
+        };
+        const treeTenOrnaments = [
+            { x: 50, y: 24, color: "#e86f8c", glow: "#ff9eb5", ico: "", title: "Esfera 1 · Tu sonrisa", msg: "Por tu sonrisa enorme y tu risa contagiosa que me reinician el alma cada vez que te veo." },
+            { x: 42, y: 36, color: "#6eb5e5", glow: "#9dd8ff", ico: "", title: "Esfera 2 · Nuestras noches", msg: "Por cada plática larga, esas noches en la que tu voz tranquiliza mi alma. estrellas donde el tiempo parece detenerse." },
+            { x: 58, y: 37, color: "#f2c15a", glow: "#ffe08a", ico: "", title: "Esfera 3 · Coincidir", msg: "Por haber coincidido contigo desde los 15 años y seguir escribiendo nuestra historia." },
+            { x: 35, y: 50, color: "#d97896", glow: "#ff9ebb", ico: "", title: "Esfera 4 · Tan hermosaaaaa", msg: "Por cada flor que me recuerdan lo delicada, hermosa y única que eres." },
+            { x: 50, y: 52, color: "#7ec488", glow: "#a8f0b2", ico: "", title: "Esfera 5 · Nuestros bebés jsjsj", msg: "Por todos nuestros momentos llenos de ternura junto a nuestros  hijos piciosos (ahora con Aslan bebé kkskjssj)" },
+            { x: 65, y: 51, color: "#e86f8c", glow: "#ff9eb5", ico: "", title: "Esfera 6 · Momentos :3", msg: "Por cada sorpresa, beso y postre que hemos compartido mi corazón :3" },
+            { x: 28, y: 66, color: "#f2c15a", glow: "#ffe08a", ico: "", title: "Esfera 7 · Tus abrazos tan especiales", mssg: "Porque entre tus brazos siempre encuentro mi refugio favorito contra cualquier frío :(" },
+            { x: 43, y: 68, color: "#6eb5e5", glow: "#9dd8ff", ico: "", title: "Esfera 8 · Nuestras canciones", msg: "Por todas las melodías que llevan tu nombre y me hacen pensarte todo el día, y me hacen extrañar tu piel y tu voz" },
+            { x: 57, y: 67, color: "#d97896", glow: "#ff9ebb", ico: "", title: "Esfera 9 · Nuestros sueños", msg: "Por cada meta que vamos a alcanzar juntos, apoyándonos siempre paso a paso." },
+            { x: 72, y: 69, color: "#7ec488", glow: "#a8f0b2", ico: "", title: "Esfera 10 · foreveeeerrrrrr", msg: "Por este diciembre y por todos los que nos faltan tomados de la mano. Teadorooooo gueritaaaaa" }
+        ];
+        let treeOpenedItems = new Set();
+
+        function openTreePopup(item, key) {
+            treeOpenedItems.add(key);
+            document.getElementById("d14-pop-ico").textContent = item.ico;
+            document.getElementById("d14-pop-title").textContent = item.title;
+            document.getElementById("d14-pop-msg").textContent = item.msg;
+            document.getElementById("d14-popup").classList.remove("hidden");
+            if (treeOpenedItems.size >= 4) {
+                document.getElementById("letter-message").style.display = "";
+            }
+        }
+
+        function initDay14() {
+            treeOpenedItems = new Set();
+            document.getElementById("d14-popup").classList.add("hidden");
+
+            // Copitos de nieve animados en el árbol
+            const snowBox = document.getElementById("d14-snow");
+            snowBox.innerHTML = "";
+            for (let i = 0; i < 24; i++) {
+                const s = document.createElement("span");
+                s.className = "tree-snow-dot";
+                const sz = (2 + Math.random() * 2.5).toFixed(1);
+                s.style.width = `${sz}px`; s.style.height = `${sz}px`;
+                s.style.left = `${(Math.random() * 96 + 2).toFixed(1)}%`;
+                s.style.setProperty("--sdur", `${(4.5 + Math.random() * 4).toFixed(1)}s`);
+                s.style.setProperty("--sdel", `${(Math.random() * 4).toFixed(1)}s`);
+                snowBox.appendChild(s);
+            }
+
+            // 10 esferas exactas
+            const ornBox = document.getElementById("d14-ornaments");
+            ornBox.innerHTML = "";
+            treeTenOrnaments.forEach((orn, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "tree-orn-btn";
+                btn.style.left = `${orn.x}%`;
+                btn.style.top = `${orn.y}%`;
+                btn.style.background = `radial-gradient(circle at 32% 30%, #ffffff88, ${orn.color} 65%)`;
+                btn.style.setProperty("--glow", orn.glow);
+                btn.style.setProperty("--odel", `${(idx * 0.28).toFixed(2)}s`);
+                btn.textContent = "✦";
+                btn.addEventListener("click", () => {
+                    btn.classList.add("lit");
+                    btn.textContent = "♡";
+                    openTreePopup(orn, idx + 1);
+                });
+                ornBox.appendChild(btn);
+            });
+
+            document.getElementById("d14-star").onclick = () => {
+                openTreePopup(treeStarWish, 0);
+            };
+        }
+
+        document.getElementById("d14-pop-close").addEventListener("click", () => {
+            document.getElementById("d14-popup").classList.add("hidden");
+        });
+
+        /* ================= DÍA 15: Pared de Polaroids ================= */
+        // =========================================================================
+        // 📸 DÍA 15: PON AQUÍ TUS 4 FOTOS EN EL CÓDIGO (ruta relativa, URL o base64)
+        // Ejemplo: "foto1.jpg" o "fotos/recuerdo1.jpg" o "https://..."
+        // =========================================================================
+        const D15_FOTOS_PRECARGADAS = [
+            {
+                img: "arbolito.jpg", // <-- PON AQUÍ LA FOTO 1
+                caption: "Nuestros recuerdos juntos :P",
+                rot: -2.2
+            },
+            {
+                img: "mati.jpg", // <-- PON AQUÍ LA FOTO 2
+                caption: "Cada recuerdo vale más",
+                rot: 1.8
+            },
+            {
+                img: "spi.jpg", // <-- PON AQUÍ LA FOTO 3
+                caption: "Si estás conmigo...",
+                rot: 1.4
+            },
+            {
+                img: "mask.jpg", // <-- PON AQUÍ LA FOTO 4
+                caption: "Y creamos muchos más hermosa",
+                rot: -1.6
+            }
+        ];
+
+        let d15Cards = D15_FOTOS_PRECARGADAS.map(card => ({ ...card }));
+
+        function initDay15() {
+            document.getElementById("d15-feedback").textContent = "Te adoro mil millones";
+            renderDay15();
+            if (d15Cards.some(c => c.img && c.img.trim() !== "")) {
+                document.getElementById("letter-message").style.display = "";
+            }
+        }
+
+        function renderDay15() {
+            const wall = document.getElementById("d15-wall");
+            wall.innerHTML = "";
+            d15Cards.forEach((card, idx) => {
+                const el = document.createElement("div");
+                el.className = "polaroid-card";
+                el.style.setProperty("--rot", `${card.rot}deg`);
+
+                const pin = document.createElement("div");
+                pin.className = "polaroid-pin";
+                el.appendChild(pin);
+
+                const slot = document.createElement("div");
+                slot.className = "polaroid-photo-slot";
+                if (card.img) {
+                    const im = document.createElement("img");
+                    im.src = card.img;
+                    im.alt = card.caption || "Foto nuestra";
+                    slot.appendChild(im);
+                } else {
+                    slot.innerHTML = `<span style="font-size:26px"></span><span style="font:11px Arial,sans-serif;margin-top:4px">Toca para agregar un recuerdo nuestro preciosa</span>`;
+                }
+
+                const fileIn = document.createElement("input");
+                fileIn.type = "file"; fileIn.accept = "image/*"; fileIn.className = "hidden";
+                fileIn.addEventListener("change", (e) => {
+                    const f = e.target.files && e.target.files[0];
+                    if (!f) return;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        d15Cards[idx].img = ev.target.result;
+                        renderDay15();
+                        document.getElementById("d15-feedback").textContent = "Hay tantas cosas que poner aquí aún :3";
+                        document.getElementById("letter-message").style.display = "";
+                    };
+                    reader.readAsDataURL(f);
+                });
+
+                slot.addEventListener("click", () => fileIn.click());
+                el.appendChild(slot);
+                el.appendChild(fileIn);
+
+                const cap = document.createElement("input");
+                cap.type = "text"; cap.className = "polaroid-caption";
+                cap.value = card.caption; cap.placeholder = "Escribe algo... ";
+                cap.addEventListener("input", () => { d15Cards[idx].caption = cap.value; });
+                el.appendChild(cap);
+
+                wall.appendChild(el);
+            });
+        }
+
+        document.getElementById("d15-multi-input").addEventListener("change", (e) => {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            files.forEach((f, i) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const emptySlot = d15Cards.findIndex(c => !c.img);
+                    if (emptySlot >= 0) {
+                        d15Cards[emptySlot].img = ev.target.result;
+                    } else {
+                        d15Cards.push({
+                            img: ev.target.result,
+                            caption: "Momento especial ♡",
+                            rot: ((i % 2 === 0 ? -1 : 1) * (1.2 + Math.random())).toFixed(1)
+                        });
+                    }
+                    renderDay15();
+                    document.getElementById("letter-message").style.display = "";
+                };
+                reader.readAsDataURL(f);
+            });
+            document.getElementById("d15-feedback").textContent = "¡Fotos añadidas a nuestra pared de Polaroids! ♡";
+        });
+
+        document.getElementById("d15-add-card").addEventListener("click", () => {
+            d15Cards.push({
+                img: "",
+                caption: "Otro recuerdo nuestro ♡",
+                rot: (Math.random() * 4 - 2).toFixed(1)
+            });
+            renderDay15();
+        });
+
+        /* ================= DÍA 16: Vinilo con canción personalizada ================= */
+        // =========================================================================
+        //  DÍA 16: PON AQUÍ TU CANCIÓN EN EL CÓDIGO (ruta del mp3/audio o base64)
+        // Ejemplo: "cancion.mp3" o "audio/nuestra-cancion.mp3" o "https://..."
+        // =========================================================================
+        const D16_CANCION_SRC = "look.mp3"; // <-- PON AQUÍ LA RUTA O URL DE TU CANCIÓN
+        const D16_CANCION_TITULO = "Te dedico esta canción amor mío"; // <-- PON AQUÍ EL TÍTULO QUE QUIERAS MOSTRAR
+
+        const d16Audio = document.getElementById("d16-audio");
+        const d16Disc = document.getElementById("d16-disc");
+        const d16Arm = document.getElementById("d16-arm");
+        const d16PlayBtn = document.getElementById("d16-play-toggle");
+        const d16Progress = document.getElementById("d16-progress");
+
+        function initDay16() {
+            document.getElementById("d16-track-name").textContent = ` ${D16_CANCION_TITULO}`;
+            if (D16_CANCION_SRC && d16Audio.getAttribute("src") !== D16_CANCION_SRC) {
+                d16Audio.src = D16_CANCION_SRC;
+            }
+            d16Disc.classList.remove("spinning");
+            d16Arm.classList.remove("playing");
+            d16PlayBtn.disabled = !D16_CANCION_SRC;
+            d16PlayBtn.textContent = "▶ Reproducir";
+            if (D16_CANCION_SRC) {
+                d16Progress.classList.remove("hidden");
+            } else {
+                d16Progress.classList.add("hidden");
+            }
+            document.getElementById("d16-feedback").textContent = "Escucha esta canción mi amor!!!";
+        }
+
+        d16PlayBtn.addEventListener("click", () => {
+            if (!d16Audio.getAttribute("src")) return;
+            if (d16Audio.paused) {
+                d16Audio.play().then(() => {
+                    d16Disc.classList.add("spinning");
+                    d16Arm.classList.add("playing");
+                    d16PlayBtn.textContent = "⏸ Pausar";
+                    document.getElementById("d16-feedback").textContent = "canción en el vinilo... ♡";
+                    document.getElementById("letter-message").style.display = "";
+                }).catch(() => {});
+            } else {
+                d16Audio.pause();
+                d16Disc.classList.remove("spinning");
+                d16Arm.classList.remove("playing");
+                d16PlayBtn.textContent = "▶ Reproducir";
+            }
+        });
+
+        d16Audio.addEventListener("timeupdate", () => {
+            if (d16Audio.duration) {
+                d16Progress.value = String((d16Audio.currentTime / d16Audio.duration) * 100);
+            }
+        });
+        d16Audio.addEventListener("ended", () => {
+            d16Disc.classList.remove("spinning");
+            d16Arm.classList.remove("playing");
+            d16PlayBtn.textContent = "▶ Reproducir";
+        });
+        d16Progress.addEventListener("input", () => {
+            if (d16Audio.duration) {
+                d16Audio.currentTime = (Number(d16Progress.value) / 100) * d16Audio.duration;
+            }
+        });
+
+        /* ================= DÍA 17: Habitación miniatura decorable ================= */
+        let d17LightMode = 0; // 0: cálida, 1: noche con luces, 2: apagadas
+
+        function makeDraggableRoomItem(el) {
+            const room = document.getElementById("d17-room");
+            let dragging = false;
+            el.addEventListener("pointerdown", (e) => {
+                e.preventDefault();
+                el.setPointerCapture(e.pointerId);
+                dragging = true;
+            });
+            el.addEventListener("pointermove", (e) => {
+                if (!dragging) return;
+                const rect = room.getBoundingClientRect();
+                const x = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
+                const y = Math.max(14, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
+                el.style.left = `${x}%`;
+                el.style.top = `${y}%`;
+            });
+            el.addEventListener("pointerup", () => { dragging = false; });
+            el.addEventListener("pointercancel", () => { dragging = false; });
+        }
+
+        function addRoomEmojiItem(emoji, xPct, yPct) {
+            const room = document.getElementById("d17-room");
+            const item = document.createElement("div");
+            item.className = "room-item";
+            item.style.left = `${xPct ?? (35 + Math.random() * 35)}%`;
+            item.style.top = `${yPct ?? (55 + Math.random() * 25)}%`;
+            item.innerHTML = `<span class="room-item-emoji">${emoji}</span>`;
+            makeDraggableRoomItem(item);
+            room.appendChild(item);
+            document.getElementById("letter-message").style.display = "";
+        }
+
+        function addRoomPhotoFrame(imgSrc, xPct, yPct) {
+            const room = document.getElementById("d17-room");
+            const item = document.createElement("div");
+            item.className = "room-item";
+            item.style.left = `${xPct ?? 55}%`;
+            item.style.top = `${yPct ?? 34}%`;
+            item.innerHTML = `<div class="room-frame"><img src="${imgSrc}" alt="Foto en cuarto"></div>`;
+            makeDraggableRoomItem(item);
+            room.appendChild(item);
+            document.getElementById("letter-message").style.display = "";
+        }
+
+        function initDay17() {
+            const room = document.getElementById("d17-room");
+            room.querySelectorAll(".room-item").forEach(el => el.remove());
+            d17LightMode = 0;
+            room.classList.add("warm-lights");
+            room.classList.remove("night-lights");
+            document.getElementById("d17-lights").classList.remove("hidden");
+
+            // Decoración inicial linda y movible
+            addRoomEmojiItem("🛏️", 74, 70);
+            addRoomEmojiItem("🪴", 20, 76);
+            addRoomEmojiItem("🖼️", 48, 34);
+            document.getElementById("d17-feedback").textContent = "Arrastra cualquier objeto por la habitación o añade cuadros con fotos nuestras ♡";
+        }
+
+        document.querySelectorAll("[data-add-item]").forEach(btn => {
+            btn.addEventListener("click", () => addRoomEmojiItem(btn.dataset.addItem));
+        });
+
+        document.getElementById("d17-photo-input").addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                addRoomPhotoFrame(ev.target.result, 52, 34);
+                document.getElementById("d17-feedback").textContent = "¡Cuadro con nuestra foto colgado! Arrástralo donde quieras 🖼️♡";
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById("d17-lights-btn").addEventListener("click", () => {
+            const room = document.getElementById("d17-room");
+            const lights = document.getElementById("d17-lights");
+            d17LightMode = (d17LightMode + 1) % 3;
+            room.classList.remove("warm-lights", "night-lights");
+            if (d17LightMode === 0) {
+                room.classList.add("warm-lights");
+                lights.classList.remove("hidden");
+            } else if (d17LightMode === 1) {
+                room.classList.add("night-lights");
+                lights.classList.remove("hidden");
+            } else {
+                lights.classList.add("hidden");
+            }
+        });
+
+        document.getElementById("d17-reset").addEventListener("click", initDay17);
+
+        /* ================= DÍA 18: Jardín realista que florece ================= */
+        let gardenFlowers = [], gardenAnimId = null, gardenButterflies = [];
+
+        function createGardenFlower(x, baseY, type) {
+            return {
+                x,
+                baseY,
+                targetH: 65 + Math.random() * 68,
+                growth: 0.05,
+                bloom: 0,
+                swayPhase: Math.random() * Math.PI * 2,
+                type: type || (Math.random() > 0.45 ? "peony" : "tulip"),
+                hue: Math.random() > 0.35 ? "#e67394" : (Math.random() > 0.5 ? "#f49bb4" : "#d95379")
+            };
+        }
+
+        function initDay18() {
+            cancelAnimationFrame(gardenAnimId);
+            gardenFlowers = [
+                createGardenFlower(75, 290, "peony"),
+                createGardenFlower(135, 300, "tulip"),
+                createGardenFlower(205, 286, "peony"),
+                createGardenFlower(275, 298, "tulip"),
+                createGardenFlower(345, 288, "peony")
+            ];
+            gardenButterflies = [
+                { x: 110, y: 120, vx: 0.7, phase: 0 },
+                { x: 290, y: 95, vx: -0.6, phase: 2.1 }
+            ];
+            document.getElementById("d18-feedback").textContent = "Toca cualquier parte del pasto para plantar más flores :3";
+            renderGardenLoop();
+        }
+
+        function renderGardenLoop(now = 0) {
+            const canvas = document.getElementById("garden-canvas");
+            if (!canvas || document.getElementById("day18-box").classList.contains("hidden")) return;
+            const ctx = canvas.getContext("2d");
+            const w = canvas.width, h = canvas.height;
+            const t = now * 0.002;
+
+            // Cielo dorado suave de primavera
+            const sky = ctx.createLinearGradient(0, 0, 0, h * 0.78);
+            sky.addColorStop(0, "#cde7f8");
+            sky.addColorStop(0.65, "#f7efe4");
+            sky.addColorStop(1, "#fae3d9");
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h);
+
+            // Sol cálido con halo
+            const sun = ctx.createRadialGradient(355, 62, 6, 355, 62, 68);
+            sun.addColorStop(0, "rgba(255, 246, 200, 0.95)");
+            sun.addColorStop(0.45, "rgba(255, 224, 150, 0.45)");
+            sun.addColorStop(1, "rgba(255, 224, 150, 0)");
+            ctx.fillStyle = sun;
+            ctx.beginPath(); ctx.arc(355, 62, 68, 0, Math.PI * 2); ctx.fill();
+
+            // Colinas orgánicas
+            ctx.fillStyle = "#9ab88a";
+            ctx.beginPath();
+            ctx.moveTo(0, 235);
+            ctx.bezierCurveTo(130, 205, 280, 255, w, 222);
+            ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+            const meadow = ctx.createLinearGradient(0, 225, 0, h);
+            meadow.addColorStop(0, "#7ea36b");
+            meadow.addColorStop(1, "#4f7242");
+            ctx.fillStyle = meadow;
+            ctx.beginPath();
+            ctx.moveTo(0, 248);
+            ctx.bezierCurveTo(150, 265, 290, 232, w, 252);
+            ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+            // Briznas de pasto sutiles
+            ctx.strokeStyle = "rgba(58, 92, 46, 0.45)";
+            ctx.lineWidth = 1.4;
+            for (let gx = 10; gx < w; gx += 16) {
+                const sway = Math.sin(t + gx * 0.1) * 3;
+                ctx.beginPath();
+                ctx.moveTo(gx, h);
+                ctx.quadraticCurveTo(gx + sway, h - 18, gx + sway * 1.5, h - 28);
+                ctx.stroke();
+            }
+
+            // Dibujar cada flor creciendo y abriendo sus pétalos
+            let anyBloomed = false;
+            gardenFlowers.forEach(fl => {
+                if (fl.growth < 1) fl.growth = Math.min(1, fl.growth + 0.008);
+                else if (fl.bloom < 1) fl.bloom = Math.min(1, fl.bloom + 0.012);
+                if (fl.bloom > 0.7) anyBloomed = true;
+
+                const sway = Math.sin(t * 1.2 + fl.swayPhase) * 6 * fl.growth;
+                const topX = fl.x + sway;
+                const topY = fl.baseY - fl.targetH * fl.growth;
+
+                // Tallo curvo orgánico
+                const stemGrad = ctx.createLinearGradient(fl.x, fl.baseY, topX, topY);
+                stemGrad.addColorStop(0, "#3d6132");
+                stemGrad.addColorStop(1, "#6b9956");
+                ctx.strokeStyle = stemGrad;
+                ctx.lineWidth = 3.4;
+                ctx.lineCap = "round";
+                ctx.beginPath();
+                ctx.moveTo(fl.x, fl.baseY);
+                ctx.quadraticCurveTo(fl.x + sway * 0.4, (fl.baseY + topY) / 2, topX, topY);
+                ctx.stroke();
+
+                // Hojitas laterales
+                if (fl.growth > 0.35) {
+                    const leafScale = Math.min(1, (fl.growth - 0.35) * 1.6);
+                    const midX = fl.x + sway * 0.45;
+                    const midY = fl.baseY - fl.targetH * fl.growth * 0.45;
+                    ctx.fillStyle = "#5c8848";
+                    ctx.beginPath();
+                    ctx.ellipse(midX - 10 * leafScale, midY, 12 * leafScale, 5 * leafScale, -0.45, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.ellipse(midX + 10 * leafScale, midY - 6, 12 * leafScale, 5 * leafScale, 0.45, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Capullo -> Flor abierta
+                const b = fl.bloom;
+                ctx.save();
+                ctx.translate(topX, topY);
+
+                if (fl.type === "peony") {
+                    const petals = 10;
+                    const rOuter = 7 + b * 17;
+                    for (let i = 0; i < petals; i++) {
+                        const ang = (i / petals) * Math.PI * 2 + b * 0.3;
+                        ctx.save();
+                        ctx.rotate(ang);
+                        const pGrad = ctx.createRadialGradient(0, -rOuter * 0.4, 2, 0, -rOuter * 0.5, rOuter);
+                        pGrad.addColorStop(0, "#ffdce6");
+                        pGrad.addColorStop(0.65, fl.hue);
+                        pGrad.addColorStop(1, "#a63858");
+                        ctx.fillStyle = pGrad;
+                        ctx.beginPath();
+                        ctx.ellipse(0, -rOuter * 0.55, 6 + b * 6, 8 + b * 8, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                    // Centro dorado
+                    ctx.fillStyle = "#ffdf78";
+                    ctx.beginPath(); ctx.arc(0, 0, 3 + b * 4.5, 0, Math.PI * 2); ctx.fill();
+                } else {
+                    // Tulipán realista en copa
+                    const wCup = 7 + b * 8;
+                    const hCup = 13 + b * 10;
+                    ctx.fillStyle = "#c9466b";
+                    ctx.beginPath();
+                    ctx.ellipse(-wCup * 0.45, -hCup * 0.45, wCup * 0.55, hCup * 0.6, -0.22 * b, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.ellipse(wCup * 0.45, -hCup * 0.45, wCup * 0.55, hCup * 0.6, 0.22 * b, 0, Math.PI * 2);
+                    ctx.fill();
+                    const tGrad = ctx.createLinearGradient(0, 0, 0, -hCup);
+                    tGrad.addColorStop(0, "#b8375c");
+                    tGrad.addColorStop(0.6, "#f28aa8");
+                    tGrad.addColorStop(1, "#ffd4e1");
+                    ctx.fillStyle = tGrad;
+                    ctx.beginPath();
+                    ctx.ellipse(0, -hCup * 0.48, wCup * 0.62, hCup * 0.65, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            });
+
+            // Maripositas suaves
+            gardenButterflies.forEach(bf => {
+                bf.x += bf.vx;
+                if (bf.x > w - 25 || bf.x < 25) bf.vx *= -1;
+                const by = bf.y + Math.sin(t * 2 + bf.phase) * 10;
+                const wing = Math.abs(Math.sin(t * 7 + bf.phase)) * 6 + 2;
+                ctx.fillStyle = "rgba(255, 244, 196, 0.85)";
+                ctx.beginPath();
+                ctx.ellipse(bf.x - 3, by, wing, 4, -0.3, 0, Math.PI * 2);
+                ctx.ellipse(bf.x + 3, by, wing, 4, 0.3, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            if (anyBloomed) {
+                document.getElementById("letter-message").style.display = "";
+            }
+
+            gardenAnimId = requestAnimationFrame(renderGardenLoop);
+        }
+
+        document.getElementById("garden-canvas").addEventListener("click", (e) => {
+            const canvas = document.getElementById("garden-canvas");
+            const pt = getCanvasCoords(canvas, e.clientX, e.clientY);
+            const yClamped = Math.max(255, Math.min(312, pt.y));
+            gardenFlowers.push(createGardenFlower(pt.x, yClamped));
+            document.getElementById("d18-feedback").textContent = "¡Plantaste una flor nueva!";
+        });
+
+        document.getElementById("d18-bloom-all").addEventListener("click", () => {
+            gardenFlowers.forEach(fl => { fl.growth = 1; fl.bloom = 1; });
+            document.getElementById("d18-feedback").textContent = "";
+            document.getElementById("letter-message").style.display = "";
+        });
+
+        document.getElementById("d18-replant").addEventListener("click", initDay18);
+
+        /* ================= DÍA 19: Frasco de luciérnagas animado ================= */
+        let fireflies = [], fireflyAnimId = null, fireflyQuoteIdx = 0;
+        const fireflyQuotes = [
+            "Cada luciérnaga es un pensamiento bonito mío hacia ti... ♡",
+            "Incluso en la noche más oscura, tu sonrisa lo ilumina todo ",
+            "Eres la luz más cálida que ha llegado a mi vida, Eli ",
+            "Contigo hasta los instantes más silenciosos brillan bonito "
+        ];
+
+        function initDay19() {
+            cancelAnimationFrame(fireflyAnimId);
+            fireflyQuoteIdx = 0;
+            document.getElementById("d19-quote").textContent = fireflyQuotes[0];
+            fireflies = Array.from({ length: 24 }, () => ({
+                x: 135 + Math.random() * 130,
+                y: 120 + Math.random() * 155,
+                vx: (Math.random() - 0.5) * 0.9,
+                vy: (Math.random() - 0.5) * 0.9,
+                phase: Math.random() * Math.PI * 2,
+                r: 2 + Math.random() * 2.2
+            }));
+            renderFireflyLoop();
+        }
+
+        function renderFireflyLoop(now = 0) {
+            const canvas = document.getElementById("firefly-canvas");
+            if (!canvas || document.getElementById("day19-box").classList.contains("hidden")) return;
+            const ctx = canvas.getContext("2d");
+            const w = canvas.width, h = canvas.height;
+            const t = now * 0.003;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Estrellitas de fondo nocturno
+            for (let i = 0; i < 28; i++) {
+                const alpha = 0.25 + 0.55 * Math.sin(t + i);
+                ctx.fillStyle = `rgba(255, 250, 230, ${alpha.toFixed(2)})`;
+                ctx.beginPath();
+                ctx.arc((i * 59) % w, (i * 37) % (h - 60), 1.2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Resplandor interior del frasco
+            const jarGlow = ctx.createRadialGradient(200, 195, 10, 200, 195, 120);
+            jarGlow.addColorStop(0, "rgba(255, 224, 125, 0.16)");
+            jarGlow.addColorStop(1, "rgba(255, 224, 125, 0)");
+            ctx.fillStyle = jarGlow;
+            ctx.beginPath(); ctx.arc(200, 195, 120, 0, Math.PI * 2); ctx.fill();
+
+            // Tapa dorada y cuello del frasco
+            ctx.fillStyle = "#c9a45c";
+            ctx.beginPath(); ctx.roundRect(148, 56, 104, 18, 6); ctx.fill();
+            ctx.strokeStyle = "rgba(210, 232, 255, 0.55)";
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(156, 74, 88, 16);
+
+            // Cuerpo de cristal del frasco
+            ctx.fillStyle = "rgba(215, 238, 255, 0.08)";
+            ctx.beginPath();
+            ctx.roundRect(116, 90, 168, 196, 34);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(215, 238, 255, 0.55)";
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Reflejo de cristal
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(132, 112); ctx.lineTo(132, 256);
+            ctx.stroke();
+
+            // Luciérnagas volando suavemente dentro del frasco
+            fireflies.forEach(ff => {
+                ff.vx += (Math.random() - 0.5) * 0.08;
+                ff.vy += (Math.random() - 0.5) * 0.08;
+                ff.vx = Math.max(-1.1, Math.min(1.1, ff.vx));
+                ff.vy = Math.max(-1.1, Math.min(1.1, ff.vy));
+                ff.x += ff.vx;
+                ff.y += ff.vy;
+
+                if (ff.x < 130) { ff.x = 130; ff.vx *= -0.8; }
+                if (ff.x > 270) { ff.x = 270; ff.vx *= -0.8; }
+                if (ff.y < 105) { ff.y = 105; ff.vy *= -0.8; }
+                if (ff.y > 272) { ff.y = 272; ff.vy *= -0.8; }
+
+                const pulse = 0.45 + 0.55 * Math.sin(t * 1.8 + ff.phase);
+                const glow = ctx.createRadialGradient(ff.x, ff.y, 0, ff.x, ff.y, ff.r * 6.5);
+                glow.addColorStop(0, `rgba(255, 246, 175, ${pulse.toFixed(2)})`);
+                glow.addColorStop(0.45, `rgba(255, 214, 92, ${(pulse * 0.55).toFixed(2)})`);
+                glow.addColorStop(1, "rgba(255, 214, 92, 0)");
+
+                ctx.fillStyle = glow;
+                ctx.beginPath(); ctx.arc(ff.x, ff.y, ff.r * 6.5, 0, Math.PI * 2); ctx.fill();
+
+                ctx.fillStyle = "#fffbe0";
+                ctx.beginPath(); ctx.arc(ff.x, ff.y, ff.r * 0.75, 0, Math.PI * 2); ctx.fill();
+            });
+
+            fireflyAnimId = requestAnimationFrame(renderFireflyLoop);
+        }
+
+        document.getElementById("firefly-canvas").addEventListener("click", () => {
+            fireflies.forEach(ff => {
+                ff.vx = (Math.random() - 0.5) * 2.6;
+                ff.vy = -1.2 - Math.random() * 1.4;
+            });
+            fireflyQuoteIdx = (fireflyQuoteIdx + 1) % fireflyQuotes.length;
+            document.getElementById("d19-quote").textContent = fireflyQuotes[fireflyQuoteIdx];
+            document.getElementById("letter-message").style.display = "";
+        });
+
+        /* ================= DÍA 20: Completa las rimas ================= */
+        const d20Rhymes = [
+            {
+                stanza: "Cuando llega diciembre con su viento frío,\nno hay mejor refugio que tenerte ______.",
+                options: ["conmigo", "lejos", "dormido"],
+                answer: "conmigo"
+            },
+            {
+                stanza: "Tus ojitos risueños iluminan mi día,\ny tu risa contagiosa es mi mayor ______.",
+                options: ["alegría", "tristeza", "melodía"],
+                answer: "alegría"
+            },
+            {
+                stanza: "Entre peonías rosas y cielos de febrero,\nmi corazón te dice cuánto te ______.",
+                options: ["quiero", "espero", "extraño"],
+                answer: "quiero"
+            }
+        ];
+        let d20Idx = 0;
+
+        function initDay20() {
+            d20Idx = 0; renderDay20();
+        }
+        function renderDay20() {
+            const fb = document.getElementById("d20-feedback");
+            fb.textContent = "";
+            if (d20Idx >= d20Rhymes.length) {
+                document.getElementById("d20-stanza").textContent = "¡Completaste todas las rimas, poeta hermosa! ♡";
+                document.getElementById("d20-options").innerHTML = "";
+                document.getElementById("letter-message").style.display = "";
+                return;
+            }
+            const item = d20Rhymes[d20Idx];
+            document.getElementById("d20-stanza").textContent = item.stanza;
+            const opts = document.getElementById("d20-options");
+            opts.innerHTML = "";
+            item.options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.type = "button"; btn.className = "cute-btn"; btn.textContent = opt;
+                btn.addEventListener("click", () => {
+                    if (opt === item.answer) {
+                        d20Idx++; renderDay20();
+                    } else {
+                        fb.textContent = "Intenta con otra palabrita que rime bonito :3";
+                    }
+                });
+                opts.appendChild(btn);
+            });
+        }
+
+        /* ================= DÍA 21: Frasco de 12 motivos ================= */
+        const d21Reasons = [
+            "1. Por tu sonrisa enorme y tu risa contagiosa que me arreglan cualquier mal día.",
+            "2. Por tus ojitos cafés risueños que iluminan todo cuando me miras.",
+            "3. Por tu alma tan noble, dulce y fuerte que admiro todos los días.",
+            "4. Por cómo cuidas y quieres a Rolly y a Moshi con tanta ternura.",
+            "5. Por todas las veces que has sido mi apoyo y mi paz en medio del caos.",
+            "6. Por nuestra conexión tan única desde que teníamos 15 años.",
+            "7. Por lo mucho que disfruto tus pláticas, tus ocurrencias y tu compañía.",
+            "8. Por hacer que hasta un plan sencillo se sienta como la mejor cita del mundo.",
+            "9. Por tu pelo negro hermoso que parece noche suave.",
+            "10. Por cómo me inspiras a ser mejor y a crear detallitos para ti.",
+            "11. Por cada abrazo tuyo donde siento que estoy exactamente donde debo estar.",
+            "12. Porque simplemente eres tú, Eli, y nunca me cansaría de enamorarme de ti. ♡"
+        ];
+        let d21Count = 0;
+
+        function initDay21() {
+            d21Count = 0;
+            const body = document.getElementById("d21-jar-body");
+            body.querySelectorAll(".jar-paper").forEach(p => p.remove());
+            document.getElementById("d21-count").textContent = "12 papelitos";
+            document.getElementById("d21-note").textContent = "Toca el frasco para sacar tu primer papelito... ✨";
+
+            const paperColors = ["#ffd6e0", "#fff1d0", "#e2eedc", "#fce4ec"];
+            for (let i = 0; i < 12; i++) {
+                const p = document.createElement("div");
+                p.className = "jar-paper";
+                p.style.background = paperColors[i % paperColors.length];
+                p.style.left = `${22 + (i % 4) * 32 + Math.random() * 8}px`;
+                p.style.bottom = `${14 + Math.floor(i / 4) * 24}px`;
+                p.style.transform = `rotate(${(Math.random() * 50 - 25).toFixed(0)}deg)`;
+                body.appendChild(p);
+            }
+        }
+        document.getElementById("d21-jar").addEventListener("click", () => {
+            if (d21Count >= d21Reasons.length) return;
+            const papers = document.querySelectorAll("#d21-jar-body .jar-paper:not(.taken)");
+            if (papers.length) papers[papers.length - 1].classList.add("taken");
+            document.getElementById("d21-note").textContent = d21Reasons[d21Count];
+            d21Count++;
+            const left = d21Reasons.length - d21Count;
+            document.getElementById("d21-count").textContent = left > 0 ? `${left} papelitos` : "¡Vacío! ♡";
+            if (d21Count >= 3) document.getElementById("letter-message").style.display = "";
+        });
+
+        /* ================= DÍA 22: Carta con candado ================= */
+        const d22Code = [1, 4, 0, 6];
+        let d22Current = [0, 0, 0, 0];
+
+        function initDay22() {
+            d22Current = [0, 0, 0, 0];
+            document.getElementById("d22-shackle").classList.remove("unlocked");
+            document.getElementById("d22-feedback").textContent = "";
+            renderDay22();
+        }
+        function renderDay22() {
+            const wrap = document.getElementById("d22-digits");
+            wrap.innerHTML = "";
+            d22Current.forEach((val, idx) => {
+                const col = document.createElement("div");
+                col.className = "lock-digit-col";
+                const up = document.createElement("button");
+                up.type = "button"; up.className = "lock-step-btn"; up.textContent = "▲";
+                up.addEventListener("click", () => { d22Current[idx] = (d22Current[idx] + 1) % 10; renderDay22(); });
+                const disp = document.createElement("div");
+                disp.className = "lock-digit-val"; disp.textContent = String(val);
+                const down = document.createElement("button");
+                down.type = "button"; down.className = "lock-step-btn"; down.textContent = "▼";
+                down.addEventListener("click", () => { d22Current[idx] = (d22Current[idx] + 9) % 10; renderDay22(); });
+                col.appendChild(up); col.appendChild(disp); col.appendChild(down);
+                wrap.appendChild(col);
+            });
+        }
+        document.getElementById("d22-unlock").addEventListener("click", () => {
+            const fb = document.getElementById("d22-feedback");
+            if (d22Current.every((v, i) => v === d22Code[i])) {
+                document.getElementById("d22-shackle").classList.add("unlocked");
+                fb.textContent = "¡Clic! Candado abierto, amor mío ♡";
+                setTimeout(() => {
+                    document.getElementById("day22-box").classList.add("hidden");
+                    document.getElementById("letter-message").style.display = "";
+                }, 650);
+            } else {
+                fb.textContent = "Esa combinación no abre el candadito... pista: día y mes en que fuimos al cine y nos hicimos novios (14 · 06) ♡";
+            }
+        });
+
+        /* ================= CONTROL GENERAL DEL MODAL ================= */
+        const interactiveIds = [
+            "heart-game", "crossword-box", "draw-box", "space-scene",
+            "day7-box", "day8-box", "day9-box", "day10-box",
+            "day11-box", "day12-box", "day13-box", "day14-box",
+            "day15-box", "day16-box", "day17-box", "day18-box",
+            "day19-box", "day20-box", "day21-box", "day22-box"
+        ];
+
+        function hideAllInteractive() {
+            interactiveIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add("hidden");
+            });
+            document.getElementById("peony-scene").classList.remove("show");
+            document.getElementById("peony-poem").style.display = "none";
+            cancelAnimationFrame(gardenAnimId);
+            cancelAnimationFrame(fireflyAnimId);
+            if (!d16Audio.paused) {
+                d16Audio.pause();
+                d16Disc.classList.remove("spinning");
+                d16Arm.classList.remove("playing");
+                d16PlayBtn.textContent = "▶ Reproducir";
+            }
+        }
+
+        function revealLetter() {
+            const gift = document.getElementById("gift-wrap");
+            gift.classList.add("opened");
+
+            const message = document.getElementById("letter-message");
+            stopHeartGame();
+            clearDay6Timers();
+            hideAllInteractive();
+
+            setDay6NightMode(selectedDay === 6);
+
+            const interactiveDays = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
+            message.style.display = interactiveDays.includes(selectedDay) ? "none" : "";
+
+            if (selectedDay === 2) {
+                document.getElementById("peony-scene").classList.add("show");
+                document.getElementById("peony-poem").style.display = "block";
+            } else if (selectedDay === 3) {
+                document.getElementById("heart-game").classList.remove("hidden");
+                startHeartGame();
+            } else if (selectedDay === 4) {
+                document.getElementById("crossword-box").classList.remove("hidden");
+                buildCrosswordGrid();
+            } else if (selectedDay === 5) {
+                document.getElementById("draw-box").classList.remove("hidden");
+                initDrawCanvas();
+            } else if (selectedDay === 7) {
+                document.getElementById("day7-box").classList.remove("hidden");
+                initDay7();
+            } else if (selectedDay === 8) {
+                document.getElementById("day8-box").classList.remove("hidden");
+                initDay8();
+            } else if (selectedDay === 9) {
+                document.getElementById("day9-box").classList.remove("hidden");
+                initDay9();
+            } else if (selectedDay === 10) {
+                document.getElementById("day10-box").classList.remove("hidden");
+                initDay10();
+            } else if (selectedDay === 11) {
+                document.getElementById("day11-box").classList.remove("hidden");
+                initDay11();
+            } else if (selectedDay === 12) {
+                document.getElementById("day12-box").classList.remove("hidden");
+                initDay12();
+            } else if (selectedDay === 13) {
+                document.getElementById("day13-box").classList.remove("hidden");
+                initDay13();
+            } else if (selectedDay === 14) {
+                document.getElementById("day14-box").classList.remove("hidden");
+                initDay14();
+            } else if (selectedDay === 15) {
+                document.getElementById("day15-box").classList.remove("hidden");
+                initDay15();
+            } else if (selectedDay === 16) {
+                document.getElementById("day16-box").classList.remove("hidden");
+                initDay16();
+            } else if (selectedDay === 17) {
+                document.getElementById("day17-box").classList.remove("hidden");
+                initDay17();
+            } else if (selectedDay === 18) {
+                document.getElementById("day18-box").classList.remove("hidden");
+                initDay18();
+            } else if (selectedDay === 19) {
+                document.getElementById("day19-box").classList.remove("hidden");
+                initDay19();
+            } else if (selectedDay === 20) {
+                document.getElementById("day20-box").classList.remove("hidden");
+                initDay20();
+            } else if (selectedDay === 21) {
+                document.getElementById("day21-box").classList.remove("hidden");
+                initDay21();
+            } else if (selectedDay === 22) {
+                document.getElementById("day22-box").classList.remove("hidden");
+                initDay22();
+            }
+
+            setTimeout(() => {
+                const item = surprises[selectedDay - 1];
+                document.getElementById("letter-title").textContent = item[0];
+                document.getElementById("letter-message").textContent = item[1];
+                document.getElementById("gift-stage").classList.add("hidden");
+                document.getElementById("letter-content").classList.remove("hidden");
+
+                if (selectedDay === 6) {
+                    message.style.display = "none";
+                    document.getElementById("space-scene").classList.remove("hidden");
+                    buildDay6Scene();
+                }
+            }, 650);
+        }
+
+        function closeLetter() {
+            setDay6NightMode(false);
+            clearDay6Timers();
+            stopHeartGame();
+            clearInterval(heartTimerInterval);
+            hideAllInteractive();
+            document.getElementById("letter-message").style.display = "";
+            overlay.classList.remove("show");
+        }
+
+        document.getElementById("open-gift").addEventListener("click", revealLetter);
+        document.getElementById("gift-wrap").addEventListener("click", revealLetter);
+        document.getElementById("gift-wrap").addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                revealLetter();
+            }
+        });
+        document.getElementById("close").addEventListener("click", closeLetter);
+        overlay.addEventListener("click", e => {
+            if (e.target === overlay) closeLetter();
+        });
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") closeLetter();
+        });
+    </script>
+</body>
+
+</html>
